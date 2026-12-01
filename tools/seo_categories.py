@@ -32,7 +32,7 @@ CATX = {
    ("pair", "g0a3455", "mg-6168", "Una lata con gotas y un bodegón con vidrio: dos materiales, dos luces distintas."),
   ]),
   dict(id="fondos", h="Cinco fondos en el estudio", toc="Fondos y estilos", blocks=[
-   ("p", "En el estudio hay cinco fondos: <strong>blanco, rojo, rosado, verde y celeste</strong>. El blanco es el de siempre para e-commerce y marketplaces. Los de color sirven para campañas y redes, cuando la foto tiene que parar el scroll."),
+   ("p", "En el estudio hay cinco fondos: <strong>blanco, rojo, rosado, verde y celeste</strong>. El blanco es el de siempre para e-commerce y marketplaces. Los de color sirven para campañas y redes, cuando la foto tiene que parar el scroll. Si dudas entre uno y otro, lee <a href=\"/articulos/fondo-blanco-packshot-o-lifestyle/\">fondo blanco, packshot o lifestyle</a>."),
    ("facts", [("5", "fondos: blanco, rojo, rosado, verde y celeste"), ("Q0", "extra por cambiar de fondo"), ("1", "foto final = una foto, sin importar el fondo")]),
    ("p", "También hago <strong>bodegón o still life</strong>: el producto acompañado de objetos, flores o materiales que cuentan algo de la marca. Y si tu marca tiene mascota, la <a href=\"/fotografia-de-producto/con-mascotas/\">foto de producto con mascota</a> va incluida en los paquetes."),
    ("cta", "¿Qué fondo le queda a tu producto?", "Mándame una foto con el celular y te digo qué fondo y qué luz le funcionan.", "Pedir recomendación"),
@@ -44,6 +44,7 @@ CATX = {
    ("quote", "Pagas por fotos terminadas, no por horas en el estudio."),
   ]),
   dict(id="sesion", h="Cómo es una sesión", toc="La sesión, paso a paso", blocks=[
+   ("p", "La versión larga, con lo que tienes que traer y cuánto dura, está en <a href=\"/articulos/sesion-de-producto-en-estudio-paso-a-paso/\">sesión de producto en estudio, paso a paso</a>."),
    ("steps", [("Me cuentas qué necesitas", "Producto, número de fotos, dónde las vas a usar y para cuándo. Por el <a href=\"/#contact\">formulario</a> o por " + IG + "."),
               ("Cotización y fecha", "Te confirmo paquete, fondos y fecha. Con el 50% de anticipo la fecha queda apartada."),
               ("Sesión en estudio", "Traes tus productos limpios y listos. Armo la luz para cada uno."),
@@ -72,7 +73,7 @@ CATX = {
  aside="Joyería en estudio con los paquetes de producto: desde Q900 + IVA.",
  sections=[
   dict(id="lo-dificil", h="Por qué la joyería es lo más difícil de fotografiar", toc="Lo difícil", blocks=[
-   ("p", "Una joya es pequeña, brilla y refleja todo lo que tiene enfrente, incluida la cámara. Un anillo de plata puede salir gris, un diamante puede salir apagado y un reloj puede mostrar el estudio entero en el cristal. Por eso la fotografía de joyería es un trabajo de <strong>control de reflejos</strong> más que de disparar."),
+   ("p", "Una joya es pequeña, brilla y refleja todo lo que tiene enfrente, incluida la cámara. Un anillo de plata puede salir gris, un diamante puede salir apagado y un reloj puede mostrar el estudio entero en el cristal. Por eso la fotografía de joyería es un trabajo de <strong>control de reflejos</strong> más que de disparar. Lo explico paso a paso en <a href=\"/articulos/como-se-fotografia-la-joyeria/\">cómo se fotografía la joyería</a>."),
    ("quote", "En joyería, la luz no ilumina la pieza: la dibuja."),
    ("p", "Mi trabajo es decidir qué refleja cada superficie. Una franja de luz larga sobre el metal, un fondo negro que da profundidad a una esfera, una sombra suave que despega la pieza del fondo."),
   ]),
