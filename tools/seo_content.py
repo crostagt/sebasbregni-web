@@ -1,7 +1,7 @@
 """Copy for the long-form SEO pages (services, prices, articles). Rendered by seo_guides.py.
 
 Rules (SEBAS-BREGNI-PROYECTO.md): never invent clients, figures, years or testimonials.
-Prices only the real studio packages (seo_guides.PACKS). Quotes are the brand's own lines
+No prices are published: everything is quoted per project. Quotes are the brand's own lines
 or pull quotes from the text, never testimonials. Brands seen in photos are projects, not clients.
 Numbering in comments = number in SEO-KEYWORDS.md, section 10.
 """
@@ -20,18 +20,18 @@ GUIDES = [
 # 1 ---------------------------------------------------------------------------
 dict(path="/precios/", kind="service", priority="0.9", date=D,
  rooms=["objects", "jewelry", "food", "people"],
- kicker="Precios · Guatemala", serviceType="Fotografía comercial y de producto", offers=True,
+ kicker="Precios · Guatemala", serviceType="Fotografía comercial y de producto",
  h1="Precios de fotografía en Guatemala",
  title="Precios de fotografía profesional en Guatemala | Sebas Bregni Photography",
- desc="Cuánto cobra un fotógrafo profesional en Guatemala: sesiones de producto en estudio desde Q900 + IVA, qué incluye cada paquete y qué se cotiza a medida.",
- lead="Lo que cobro, sin letra pequeña. Las sesiones de producto en estudio tienen precio fijo; las producciones más grandes se cotizan según lo que necesites.",
+ desc="Cuánto cobra un fotógrafo profesional en Guatemala: de qué depende el precio de una sesión, qué incluye y cómo se cotiza cada proyecto.",
+ lead="De qué depende lo que cobro, sin letra pequeña. Cada sesión se cotiza según el proyecto: cuántas fotos, cuántos productos y qué producción lleva.",
  hero="mg-1991", hero_btn="Cotizar mi sesión",
- aside="Sesión de producto en estudio: 5, 10 o 15 fotos desde Q900 + IVA.",
+ aside="Sesión de producto en estudio, con cotización según tu proyecto.",
  sections=[
-  dict(id="paquetes", h="Sesión de producto en estudio", toc="Paquetes en estudio", blocks=[
-   ("p", "Casi todas las preguntas que me llegan empiezan igual: <strong>¿cuánto cobras?</strong> Así que aquí está. Para producto en estudio trabajo con tres paquetes cerrados. Eliges cuántas fotos finales necesitas y ese es el precio."),
+  dict(id="paquetes", h="Sesión de producto en estudio", toc="Sesión en estudio", blocks=[
+   ("p", "Casi todas las preguntas que me llegan empiezan igual: <strong>¿cuánto cobras?</strong> No publico precios porque cada proyecto es distinto, pero sí te explico de qué depende. En producto en estudio, lo que mueve la cotización es esto:"),
    ("prices",),
-   ("p", "El precio por foto baja mientras más fotos pides: Q180 en el paquete de 5, Q120 en el de 10 y Q100 en el de 15. Si vas a lanzar varios productos o a llenar una tienda en línea, el de 15 casi siempre es el que más rinde."),
+   ("p", "Mientras más fotos pides en la misma sesión, menos cuesta cada una, porque la luz y el set se arman una sola vez. Si vas a lanzar varios productos o a llenar una tienda en línea, conviene juntarlos en una sesión."),
    ("quote", "Pagas por fotos terminadas, no por horas en el estudio."),
   ]),
   dict(id="incluye", h="Qué incluye cada sesión", blocks=[
@@ -43,13 +43,13 @@ dict(path="/precios/", kind="service", priority="0.9", date=D,
    ("img", "g0a3428", "Fotografía de producto en estudio, fondo blanco."),
   ]),
   dict(id="condiciones", h="Condiciones claras", blocks=[
-   ("facts", [("50%", "de anticipo para reservar la fecha"), ("2", "rondas de cambios incluidas"), ("Q150", "por ronda adicional, desde la tercera"), ("JPG", "en alta resolución, sin archivos RAW")]),
-   ("p", "El anticipo aparta tu fecha en el calendario del estudio. Las dos rondas de cambios sirven para ajustar color, encuadre o elegir otra toma de la sesión. Si después hacen falta más, cada ronda extra cuesta Q150."),
-   ("p", "Los precios no incluyen IVA. Con el 12%, el paquete de 5 fotos queda en Q1,008, el de 10 en Q1,344 y el de 15 en Q1,680."),
+   ("facts", [("50%", "de anticipo para reservar la fecha"), ("2", "rondas de cambios incluidas"), ("JPG", "en alta resolución, sin archivos RAW")]),
+   ("p", "El anticipo aparta tu fecha en el calendario del estudio. Las dos rondas de cambios sirven para ajustar color, encuadre o elegir otra toma de la sesión. Si después hacen falta más, cada ronda extra se cotiza aparte."),
+   ("p", "La cotización indica siempre si el monto lleva IVA, para que no haya sorpresas al pagar."),
    ("cta", "¿Ya sabes cuántas fotos necesitas?", "Escríbeme el producto, el número de fotos y la fecha que tienes en mente. Te confirmo disponibilidad y te mando la cotización.", "Reservar mi sesión"),
   ]),
   dict(id="a-medida", h="Lo que se cotiza a medida", toc="Proyectos a medida", blocks=[
-   ("p", "Hay trabajos que no caben en un paquete: una campaña con modelos, un restaurante que necesita su menú completo, fotos en locación, una moto en estudio o video para redes. En esos casos el precio depende de cuatro cosas:"),
+   ("p", "Hay trabajos que salen del estudio o suman producción: una campaña con modelos, un restaurante que necesita su menú completo, fotos en locación, una moto en estudio o video para redes. En esos casos el precio depende de cuatro cosas:"),
    ("steps", [("Cuántas fotos o piezas finales", "Es lo primero que te voy a preguntar, igual que en el formulario de cotización."),
               ("Dónde se hace", "En el estudio o en tu local, tu hotel o tu restaurante. Salir del estudio implica traslado y montaje de luz."),
               ("Quién más participa", "Modelos, maquillaje, estilismo o food styling cambian el presupuesto."),
@@ -59,47 +59,46 @@ dict(path="/precios/", kind="service", priority="0.9", date=D,
   ]),
   dict(id="como-reservar", h="Cómo reservar", blocks=[
    ("steps", [("Me escribes", "Por el <a href=\"/#contact\">formulario de cotización</a> o por Instagram: producto, cantidad de fotos y fecha."),
-              ("Te mando la cotización", "Con el paquete, el fondo y lo que incluye. Sin sorpresas después."),
+              ("Te mando la cotización", "Con el número de fotos, el fondo y lo que incluye. Sin sorpresas después."),
               ("Apartas con el 50%", "Y la fecha queda tuya."),
               ("Sesión y entrega", "Fotografío, retoco el color y te entrego por Google Drive.")]),
    ("quote", "Light, built for brands.", "Sebas Bregni Photography"),
   ]),
  ],
  faq=[
-  ("¿Cuánto cobra un fotógrafo profesional en Guatemala?", "Depende del tipo de trabajo. En mi estudio, una sesión de producto cuesta Q900 + IVA por 5 fotos, Q1,200 + IVA por 10 y Q1,500 + IVA por 15. Campañas, locaciones y video se cotizan a medida."),
-  ("¿Cuánto cuesta una sesión fotográfica profesional?", "Una sesión de producto en estudio va de Q900 a Q1,500 + IVA según el número de fotos finales. Incluye retoque de color y entrega por Google Drive."),
+  ("¿Cuánto cobra un fotógrafo profesional en Guatemala?", "Depende del tipo de trabajo. En mi estudio, cada sesión se cotiza según el proyecto: depende de cuántas fotos finales necesitas y de cuántos productos son. Campañas, locaciones y video se cotizan a medida."),
+  ("¿Cuánto cuesta una sesión fotográfica profesional?", "Una sesión de producto en estudio se cotiza según el proyecto. Incluye retoque de color y entrega por Google Drive."),
   ("¿Cobras por hora?", "No. Cobro por fotos finales entregadas, así sabes desde el inicio cuánto vas a pagar."),
-  ("¿Los precios incluyen IVA?", "No. A cada paquete se le suma el 12% de IVA: Q1,008, Q1,344 y Q1,680."),
+  ("¿La cotización incluye IVA?", "La cotización lo indica siempre por escrito, para que sepas el total antes de reservar."),
   ("¿Entregas los archivos RAW?", "No. Se entregan JPG de alta resolución con el color ya trabajado."),
   ("¿Cómo se reserva una fecha?", "Con el 50% de anticipo."),
  ],
  related=["/fotografia-de-producto/precios/", "/articulos/cuanto-cuesta-un-fotografo-en-guatemala/", "/fotografia-de-producto/con-mascotas/"],
  cats=[PROD, JOY, FOOD, MODA, VID],
- end=("Una cotización clara, en un mensaje.", "Dime qué producto tienes y cuántas fotos necesitas. Te respondo con precio, fondo y fecha."),
+ end=("Una cotización clara, en un mensaje.", "Dime qué producto tienes y cuántas fotos necesitas. Te respondo con la cotización, el fondo y la fecha."),
 ),
 
 # 2 ---------------------------------------------------------------------------
 dict(path="/fotografia-de-producto/precios/", kind="service", priority="0.9", date=D, parent=PROD,
  rooms=["objects", "jewelry", "animals"],
- kicker="Fotografía de producto · Precios", serviceType="Fotografía de producto", offers=True,
+ kicker="Fotografía de producto · Precios", serviceType="Fotografía de producto",
  h1="Fotografía de producto: precios",
- title="Fotografía de producto, precio en Guatemala: desde Q900 + IVA | Sebas Bregni",
- desc="¿Cuánto cuesta una foto de producto? Paquetes de 5, 10 y 15 fotos en estudio en Guatemala (Q900, Q1,200 y Q1,500 + IVA), precio por foto y qué incluye.",
- lead="Cuánto cuesta una foto de producto en mi estudio, cuánto sale cada foto según el paquete y cómo elegir el que te conviene.",
+ title="Fotografía de producto, precio en Guatemala y de qué depende | Sebas Bregni",
+ desc="¿Cuánto cuesta una foto de producto? De qué depende el precio de una sesión en estudio en Guatemala, qué incluye y cómo pedir tu cotización.",
+ lead="De qué depende el precio de una foto de producto en mi estudio, qué incluye la sesión y cómo saber cuántas fotos necesitas.",
  hero="coke-red", hero_btn="Cotizar fotos de producto",
- aside="5 fotos Q900 · 10 fotos Q1,200 · 15 fotos Q1,500. Más IVA.",
+ aside="Sesión de producto en estudio, con cotización según tu proyecto.",
  sections=[
-  dict(id="paquetes", h="Tres paquetes, un precio cerrado", toc="Los paquetes", blocks=[
-   ("p", "La pregunta exacta que más se busca es <em>¿cuánto se cobra por fotografía de producto?</em> En mi caso, así:"),
+  dict(id="paquetes", h="De qué depende el precio", toc="De qué depende", blocks=[
+   ("p", "La pregunta exacta que más se busca es <em>¿cuánto se cobra por fotografía de producto?</em> No publico precios: cada sesión se cotiza según el proyecto. Esto es lo que la define:"),
    ("prices",),
-   ("p", "No hay cargo por hora ni por cambio de fondo. El precio es por <strong>fotos finales</strong>: las que eliges, ya con el color trabajado, listas para tu tienda, tu catálogo o tus redes."),
+   ("p", "No cobro por hora. La cotización es por <strong>fotos finales</strong>: las que eliges, ya con el color trabajado, listas para tu tienda, tu catálogo o tus redes."),
   ]),
-  dict(id="por-foto", h="Cuánto sale cada foto", blocks=[
-   ("facts", [("Q180", "por foto en el paquete de 5"), ("Q120", "por foto en el paquete de 10"), ("Q100", "por foto en el paquete de 15")]),
-   ("p", "La sesión de 15 cuesta Q600 más que la de 5, pero te deja el triple de fotos. Si tienes una línea de productos, variantes de color o vas a publicar seguido, conviene. Si es un solo producto para un lanzamiento, el de 5 alcanza."),
+  dict(id="por-foto", h="Por qué conviene juntar fotos", toc="Juntar fotos", blocks=[
+      ("p", "Mientras más fotos haces en una misma sesión, menos cuesta cada una. Si tienes una línea de productos, variantes de color o vas a publicar seguido, conviene hacerlas en una sola sesión. Si es un solo producto para un lanzamiento, con pocas fotos alcanza."),
    ("quote", "Una buena foto de producto se paga una vez y trabaja todos los días en tu tienda."),
   ]),
-  dict(id="elegir", h="Cómo elegir tu paquete", blocks=[
+  dict(id="elegir", h="Cuántas fotos necesitas", blocks=[
    ("list", ["<strong>5 fotos</strong>: un producto, un lanzamiento, una pieza para anuncio y algunas tomas de detalle.",
              "<strong>10 fotos</strong>: dos o tres productos, o uno solo con fondo blanco, fondo de color y detalle.",
              "<strong>15 fotos</strong>: una colección corta, una tienda en línea que empieza o el contenido de un mes."]),
@@ -108,7 +107,7 @@ dict(path="/fotografia-de-producto/precios/", kind="service", priority="0.9", da
   ]),
   dict(id="incluye", h="Qué incluye y qué no", blocks=[
    ("p", "<strong>Incluye:</strong> producto en estudio, producto con mascota, retoque de color, manejo básico de la mascota y entrega por Google Drive. Puedes elegir entre cinco fondos: blanco, rojo, rosado, verde y celeste."),
-   ("p", "<strong>No incluye:</strong> archivos RAW, rondas de cambios después de la segunda (Q150 cada una) ni producción fuera del estudio. Si necesitas modelo, locación o video, se arma una <a href=\"/precios/\">cotización a medida</a>."),
+   ("p", "<strong>No incluye:</strong> archivos RAW, rondas de cambios después de la segunda (se cotizan aparte) ni producción fuera del estudio. Si necesitas modelo, locación o video, se arma una <a href=\"/precios/\">cotización a medida</a>."),
    ("img", "g0a8317", "Producto con mascota en estudio: arnés y correa sobre fondo beige."),
   ]),
   dict(id="pago", h="Pago y entrega", blocks=[
@@ -119,15 +118,15 @@ dict(path="/fotografia-de-producto/precios/", kind="service", priority="0.9", da
   ]),
  ],
  faq=[
-  ("¿Cuánto cuesta una fotografía de producto?", "En el paquete de 15 fotos sale a Q100 por foto; en el de 10, a Q120; en el de 5, a Q180. Todos más IVA."),
-  ("¿Cuánto se cobra por fotografía de producto en Guatemala?", "En mi estudio, Q900 + IVA por 5 fotos, Q1,200 + IVA por 10 y Q1,500 + IVA por 15, con retoque de color y entrega por Google Drive."),
-  ("¿Y si necesito más de 15 fotos?", "Se cotiza según la cantidad y el tipo de producto. Escríbeme cuántas necesitas y te mando el precio."),
-  ("¿Cada fondo de color cuenta como otra foto?", "Cada foto final entregada cuenta como una, sin importar el fondo. Cambiar de fondo no tiene costo extra."),
-  ("¿Puedo pedir cambios?", "Sí. Hay dos rondas de cambios incluidas; desde la tercera, Q150 por ronda."),
+  ("¿Cuánto cuesta una fotografía de producto?", "Depende de cuántas fotos finales necesitas, cuántos productos son y qué tan difícil es la superficie. Se cotiza según el proyecto; mientras más fotos en una sesión, menos cuesta cada una."),
+  ("¿Cuánto se cobra por fotografía de producto en Guatemala?", "En mi estudio, la sesión se cotiza según el proyecto: depende de cuántas fotos finales necesitas y de cuántos productos son, con retoque de color y entrega por Google Drive."),
+  ("¿Y si necesito muchas fotos?", "Se cotiza según la cantidad y el tipo de producto. Escríbeme cuántas necesitas y te mando la cotización."),
+  ("¿Cada fondo de color cuenta como otra foto?", "Cada foto final entregada cuenta como una, sin importar el fondo. Puedes combinar fondos en la misma sesión."),
+  ("¿Puedo pedir cambios?", "Sí. Hay dos rondas de cambios incluidas; desde la tercera, cada ronda se cotiza aparte."),
  ],
  related=["/precios/", "/fotografia-para-ecommerce/", "/articulos/como-elegir-fotografo-de-producto/"],
  cats=[PROD, JOY, PETS],
- end=("Tus productos, con la luz que merecen.", "Elige 5, 10 o 15 fotos. Te confirmo fecha y fondo en un mensaje."),
+ end=("Tus productos, con la luz que merecen.", "Dime cuántas fotos necesitas. Te mando la cotización, la fecha y el fondo en un mensaje."),
 ),
 
 # 3 ---------------------------------------------------------------------------
@@ -139,7 +138,7 @@ dict(path="/fotografia-publicitaria/", kind="service", priority="0.9", date=D,
  desc="Fotografía publicitaria y comercial para marcas y agencias en Guatemala: producto, joyería, moda, comida, motos y video, en estudio o en locación.",
  lead="Fotos que venden algo. Producto, joyería, moda, comida y motos para marcas y agencias, en estudio o en locación, y el video cuando la campaña lo pide.",
  hero="g0a7646", hero_btn="Cotizar una campaña",
- aside="Campañas para marcas y agencias. Producto en estudio desde Q900 + IVA.",
+ aside="Campañas para marcas y agencias. Producto en estudio, con cotización según tu proyecto.",
  sections=[
   dict(id="que-es", h="Una foto con un trabajo que hacer", toc="Qué es", blocks=[
    ("p", "La fotografía publicitaria no es la foto más bonita: es la que hace que alguien se detenga, entienda el producto y quiera tenerlo. Por eso cada sesión empieza con una pregunta sencilla: <strong>¿dónde va a vivir esta foto?</strong> Un anuncio vertical, una valla, una ficha de e-commerce y un catálogo impreso piden luces y encuadres distintos."),
@@ -176,7 +175,7 @@ dict(path="/fotografia-publicitaria/", kind="service", priority="0.9", date=D,
  faq=[
   ("¿Qué es la fotografía publicitaria?", "Es la fotografía hecha para vender un producto o una marca: anuncios, catálogos, e-commerce, empaques y redes. Se planifica según el formato donde va a salir."),
   ("¿Trabajas con agencias de publicidad?", "Sí. Trabajo para marcas directas y para agencias, siguiendo su arte o proponiendo la luz desde cero."),
-  ("¿Cuánto cuesta una sesión de fotografía publicitaria?", "Producto en estudio va de Q900 a Q1,500 + IVA según el número de fotos. Campañas con modelo, locación o video se cotizan a medida."),
+  ("¿Cuánto cuesta una sesión de fotografía publicitaria?", "Producto en estudio se cotiza según el proyecto. Campañas con modelo, locación o video se cotizan a medida."),
   ("¿También haces video?", "Sí, video comercial y reels, solos o junto a la sesión de fotos."),
  ],
  related=["/fotografia-para-ecommerce/", "/fotografia-para-marcas-de-ropa/", "/articulos/que-es-la-fotografia-de-producto/"],
@@ -190,10 +189,10 @@ dict(path="/fotografia-para-ecommerce/", kind="service", date=D,
  kicker="Servicio · Tiendas en línea", serviceType="Fotografía para e-commerce",
  h1="Fotografía para e-commerce",
  title="Fotografía para e-commerce y tiendas en línea en Guatemala | Sebas Bregni",
- desc="Fotos de producto para tienda en línea en Guatemala: fondo blanco, color y detalle, consistentes en todo el catálogo. Paquetes desde Q900 + IVA.",
+ desc="Fotos de producto para tienda en línea en Guatemala: fondo blanco, color y detalle, consistentes en todo el catálogo. Cotización según tu proyecto.",
  lead="En una tienda en línea nadie puede tocar el producto. La foto tiene que hacerlo por ellos: mostrar el tamaño, la textura y el color real, y verse igual de una ficha a la otra.",
  hero="g0a3428", hero_btn="Cotizar fotos para mi tienda",
- aside="Fotos para tu tienda: 15 fotos por Q1,500 + IVA.",
+ aside="Fotos para tu tienda, con cotización según tu catálogo.",
  sections=[
   dict(id="por-que", h="La foto es el vendedor", toc="Por qué importa", blocks=[
    ("p", "En una tienda física el cliente levanta el producto, lo gira y lo mira a la luz. En línea solo tiene tus fotos. Si el color no es real, te lo devuelven; si la foto se ve oscura o torcida, ni siquiera llega al carrito."),
@@ -214,7 +213,7 @@ dict(path="/fotografia-para-ecommerce/", kind="service", date=D,
   ]),
   dict(id="precio", h="Precio", blocks=[
    ("prices",),
-   ("p", "Para tiendas, el paquete de 15 es el que más rinde: Q100 por foto. Si tu catálogo es más grande, lo cotizamos por volumen. Detalle completo en <a href=\"/fotografia-de-producto/precios/\">precios de fotografía de producto</a>."),
+   ("p", "Para tiendas conviene juntar varios productos en una sola sesión: mientras más fotos, menos cuesta cada una. Si tu catálogo es grande, lo cotizamos por volumen. Detalle completo en <a href=\"/fotografia-de-producto/precios/\">precios de fotografía de producto</a>."),
   ]),
   dict(id="entrega", h="Entrega lista para subir", blocks=[
    ("p", "Entrego JPG en alta resolución por Google Drive, con el color trabajado. Desde ahí puedes exportar el tamaño que pida tu plataforma. Hay dos rondas de cambios incluidas por si hace falta ajustar algo."),
@@ -223,7 +222,7 @@ dict(path="/fotografia-para-ecommerce/", kind="service", date=D,
  faq=[
   ("¿Qué fotos necesita una tienda en línea?", "Como mínimo, una principal sobre fondo limpio, dos o tres ángulos y un detalle por producto. Si el tamaño no es obvio, una foto de escala o en uso."),
   ("¿Fondo blanco o fondo de color?", "Blanco para las fichas y los marketplaces; color para campañas, portadas y redes. En el estudio hay blanco, rojo, rosado, verde y celeste."),
-  ("¿Cuánto cuestan las fotos para tienda online?", "De Q900 + IVA por 5 fotos a Q1,500 + IVA por 15. Catálogos más grandes se cotizan por volumen."),
+  ("¿Cuánto cuestan las fotos para tienda online?", "Se cotiza según el número de fotos finales y de productos. Catálogos más grandes se cotizan por volumen."),
  ],
  related=["/fotografia-de-producto/precios/", "/articulos/que-es-la-fotografia-de-producto/", "/fotografia-para-marcas-de-ropa/"],
  cats=[PROD, JOY, MODA],
@@ -236,10 +235,10 @@ dict(path="/fotografia-de-producto/con-mascotas/", kind="service", date=D, paren
  kicker="Servicio · Marcas pet", serviceType="Fotografía de producto con mascotas", offers=True,
  h1="Fotografía de producto con mascotas",
  title="Fotografía de producto con mascotas en Guatemala | Sebas Bregni Photography",
- desc="Fotos de producto con perros y gatos en estudio en Guatemala para marcas pet: collares, arneses, juguetes, camas y alimento. Incluido en los paquetes desde Q900 + IVA.",
+ desc="Fotos de producto con perros y gatos en estudio en Guatemala para marcas pet: collares, arneses, juguetes, camas y alimento. Incluido en la sesión de producto, con cotización según tu proyecto.",
  lead="Un arnés sobre una mesa es un objeto. Puesto en un perro que mira hacia arriba, es una promesa. Fotografío productos para mascotas con mascotas de verdad, en estudio.",
  hero="g0a8317", hero_btn="Cotizar sesión con mascota",
- aside="Producto con mascota incluido en todos los paquetes, desde Q900 + IVA.",
+ aside="Producto con mascota incluido en la sesión de producto, con cotización según tu proyecto.",
  sections=[
   dict(id="por-que", h="El producto, en su dueño", toc="Por qué con mascota", blocks=[
    ("p", "Quien compra un collar, una cama o un juguete se está imaginando a su propio perro o gato con eso. La foto con mascota le ahorra ese paso. Muestra el tamaño, cómo queda puesto y, sobre todo, cómo se siente."),
@@ -265,7 +264,7 @@ dict(path="/fotografia-de-producto/con-mascotas/", kind="service", date=D, paren
  ],
  faq=[
   ("¿Puedo llevar a mi propia mascota?", "Sí, y es lo ideal si tu marca ya tiene una. En el estudio me encargo del manejo básico durante la sesión."),
-  ("¿Cuesta más una sesión con mascota?", "No. Producto con mascota está incluido en los paquetes de 5, 10 y 15 fotos (Q900, Q1,200 y Q1,500 + IVA)."),
+  ("¿Cuesta más una sesión con mascota?", "No. Producto con mascota está incluido en la sesión de producto, que se cotiza según el número de fotos."),
   ("¿Fotografías gatos también?", "Sí, perros y gatos. Los gatos piden más paciencia, por eso se planifica más tiempo con ellos."),
   ("¿Y si la mascota no coopera?", "Se trabaja a su ritmo, con pausas. Por eso primero se hacen las fotos del producto solo."),
  ],
@@ -311,12 +310,12 @@ dict(path="/fotografia-para-restaurantes/", kind="service", date=D,
    ("p", "Los platos los emplata tu cocina, que es quien mejor los conoce. Si el proyecto pide food styling, lo hablamos en la cotización."),
   ]),
   dict(id="precio", h="Cuánto cuesta", blocks=[
-   ("p", "Las sesiones en restaurante se cotizan a medida, porque dependen del número de platos, de si incluyen ambiente y equipo, y de si hace falta video. Si en cambio tienes productos empacados (salsas, café, panadería) que pueden venir al estudio, aplican los <a href=\"/fotografia-de-producto/precios/\">paquetes de producto</a> desde Q900 + IVA."),
+   ("p", "Las sesiones en restaurante se cotizan a medida, porque dependen del número de platos, de si incluyen ambiente y equipo, y de si hace falta video. Si en cambio tienes productos empacados (salsas, café, panadería) que pueden venir al estudio, aplican los <a href=\"/fotografia-de-producto/precios/\">paquetes de producto</a>, con cotización según tu proyecto."),
    ("pair", "mg-0993", "mg-6033", "Postre y tacos: el detalle que se comparte en redes."),
   ]),
  ],
  faq=[
-  ("¿Cuánto cobra un fotógrafo de comida en Guatemala?", "Depende de cuántos platos, si se fotografía ambiente y si lleva video. Las sesiones en restaurante se cotizan a medida; productos empacados en estudio van de Q900 a Q1,500 + IVA."),
+  ("¿Cuánto cobra un fotógrafo de comida en Guatemala?", "Depende de cuántos platos, si se fotografía ambiente y si lleva video. Las sesiones en restaurante se cotizan a medida; productos empacados en estudio se cotizan según el proyecto."),
   ("¿Las fotos se hacen en mi restaurante?", "Sí. Llevo la luz a tu local y fotografío con tu cocina preparando los platos."),
   ("¿Incluye food styling?", "Los platos los emplata tu equipo de cocina. Si necesitas food styling, se define en la cotización."),
   ("¿Sirven para apps de delivery?", "Sí. Se planifican tomas limpias y reconocibles para menú y delivery, y otras con más ambiente para redes."),
@@ -357,11 +356,11 @@ dict(path="/fotografia-para-marcas-de-ropa/", kind="service", date=D,
    ("pair", "g0a4791", "g0a4649", "Cartera tejida en la mano y bolsa de cuero en la modelo."),
   ]),
   dict(id="precio", h="Cómo se cotiza", blocks=[
-   ("p", "Las sesiones de moda se cotizan a medida según el número de looks o fotos finales, si la marca trae modelo o hay que buscarla, y si se necesita maquillaje o video. Los accesorios fotografiados solos como producto entran en los <a href=\"/fotografia-de-producto/precios/\">paquetes de estudio</a> desde Q900 + IVA."),
+   ("p", "Las sesiones de moda se cotizan a medida según el número de looks o fotos finales, si la marca trae modelo o hay que buscarla, y si se necesita maquillaje o video. Los accesorios fotografiados solos como producto entran en los <a href=\"/fotografia-de-producto/precios/\">paquetes de estudio</a>, con cotización según tu proyecto."),
   ]),
  ],
  faq=[
-  ("¿Cuánto cuesta una sesión de fotos para una marca de ropa?", "Depende del número de looks, de la modelo y de si lleva maquillaje o video, por eso se cotiza a medida. Los accesorios solos en estudio van de Q900 a Q1,500 + IVA."),
+  ("¿Cuánto cuesta una sesión de fotos para una marca de ropa?", "Depende del número de looks, de la modelo y de si lleva maquillaje o video, por eso se cotiza a medida. Los accesorios solos en estudio se cotizan según el proyecto."),
   ("¿Y la modelo?", "Se define en la cotización, según si la marca ya trabaja con una modelo o no."),
   ("¿Cuál es la diferencia entre lookbook y catálogo?", "El catálogo muestra cada prenda clara para comprarla; el lookbook cuenta la colección y cómo se combina."),
   ("¿Fotografían ropa sin modelo?", "Sí, como producto en estudio. Con modelo se ve mejor la caída y el tamaño real."),
@@ -380,12 +379,12 @@ dict(path="/articulos/cuanto-cuesta-un-fotografo-en-guatemala/", kind="article",
  desc="Cuánto cobra un fotógrafo profesional en Guatemala, de qué depende el precio y cómo comparar cotizaciones, con los precios reales de un estudio de producto.",
  lead="Es la pregunta que más se busca y la que menos gente responde con números. Aquí van los míos, de qué depende el precio de cualquier fotógrafo y cómo comparar dos cotizaciones sin equivocarte.",
  hero="mg-6168", hero_btn="Ver mis precios",
- aside="Mis precios: producto en estudio desde Q900 + IVA.",
+ aside="Producto en estudio, con cotización según tu proyecto.",
  sections=[
   dict(id="respuesta-corta", h="La respuesta corta", blocks=[
-   ("p", "No hay una tarifa única. Una boda, un retrato para LinkedIn y una campaña de producto son trabajos distintos y se cobran distinto. Lo que sí puedo darte son mis números, que son públicos:"),
+   ("p", "No hay una tarifa única. Una boda, un retrato para LinkedIn y una campaña de producto son trabajos distintos y se cobran distinto. No publico precios, pero sí te explico de qué depende mi cotización:"),
    ("prices",),
-   ("p", "Eso es una <strong>sesión de producto en estudio</strong>, con retoque de color y entrega por Google Drive. Todo lo demás (campañas con modelo, restaurantes, locaciones, video) se cotiza a medida. Más detalle en <a href=\"/precios/\">precios</a>."),
+   ("p", "Eso define una <strong>sesión de producto en estudio</strong>, con retoque de color y entrega por Google Drive. Todo lo demás (campañas con modelo, restaurantes, locaciones, video) se cotiza a medida. Más detalle en <a href=\"/precios/\">precios</a>."),
   ]),
   dict(id="de-que-depende", h="De qué depende el precio", blocks=[
    ("p", "Cuando un fotógrafo arma una cotización, está sumando más o menos lo mismo, lo diga o no:"),
@@ -404,7 +403,7 @@ dict(path="/articulos/cuanto-cuesta-un-fotografo-en-guatemala/", kind="article",
              "¿En qué <strong>formato</strong> y por qué medio se entrega?",
              "¿Cuánto es el <strong>anticipo</strong> y cuándo se paga el resto?",
              "¿Qué pasa si hay que <strong>mover la fecha</strong>?"]),
-   ("p", "En mi caso: fotos finales con retoque de color, dos rondas de cambios incluidas y Q150 por ronda adicional, JPG en alta resolución por Google Drive, y 50% de anticipo."),
+   ("p", "En mi caso: fotos finales con retoque de color, dos rondas de cambios incluidas (las adicionales se cotizan aparte), JPG en alta resolución por Google Drive, y 50% de anticipo."),
    ("cta", "¿Quieres comparar con la mía?", "Mándame lo que necesitas y te devuelvo una cotización con todo eso por escrito.", "Pedir cotización"),
   ]),
   dict(id="lo-barato", h="Lo barato y lo caro", blocks=[
@@ -413,14 +412,14 @@ dict(path="/articulos/cuanto-cuesta-un-fotografo-en-guatemala/", kind="article",
    ("quote", "Light, built for brands.", "Sebas Bregni Photography"),
   ]),
   dict(id="iva", h="IVA, anticipo y otros detalles", toc="IVA y anticipo", blocks=[
-   ("p", "Revisa siempre si el precio incluye IVA. Mis paquetes no lo incluyen: con el 12%, quedan en Q1,008, Q1,344 y Q1,680. Lo normal es apartar la fecha con un anticipo; el mío es del 50%."),
+   ("p", "Revisa siempre si el precio incluye IVA. Pide que la cotización lo diga por escrito. Lo normal es apartar la fecha con un anticipo; el mío es del 50%."),
   ]),
  ],
  faq=[
-  ("¿Cuánto cobra un fotógrafo en Guatemala?", "Depende del tipo de trabajo. Como referencia real: una sesión de producto en mi estudio cuesta Q900 + IVA por 5 fotos, Q1,200 + IVA por 10 y Q1,500 + IVA por 15."),
+  ("¿Cuánto cobra un fotógrafo en Guatemala?", "Depende del tipo de trabajo. Como referencia real: en mi estudio, una sesión de producto se cotiza según cuántas fotos finales necesitas y cuántos productos son."),
   ("¿Cuánto cobra un fotógrafo por hora?", "Muchos fotógrafos comerciales no cobran por hora sino por fotos finales. Yo cobro por fotos finales entregadas."),
   ("¿Qué debe incluir una cotización de fotografía?", "Número de fotos finales, tipo de retoque, rondas de cambios, formato de entrega, anticipo y condiciones de cambio de fecha."),
-  ("¿El precio incluye IVA?", "Depende del fotógrafo. En mi caso no: se suma el 12% al precio del paquete."),
+  ("¿El precio incluye IVA?", "Depende del fotógrafo. Pide que la cotización lo diga por escrito; en la mía siempre va claro."),
  ],
  related=["/precios/", "/fotografia-de-producto/precios/", "/articulos/como-elegir-fotografo-de-producto/"],
  cats=[PROD, FOOD, MODA],
@@ -436,7 +435,7 @@ dict(path="/articulos/como-elegir-fotografo-de-producto/", kind="article", date=
  desc="Qué revisar antes de contratar un fotógrafo de producto en Guatemala: portafolio, luz, consistencia, estudio, entregables y las preguntas que conviene hacer antes de cotizar.",
  lead="Lo que conviene revisar antes de contratar, más allá del precio. Seis cosas que se ven en un portafolio y las preguntas que casi nadie hace antes de cotizar.",
  hero="g0a0005", hero_btn="Cotizar con Sebas",
- aside="Fotografía de producto en estudio desde Q900 + IVA.",
+ aside="Fotografía de producto en estudio, con cotización según tu proyecto.",
  sections=[
   dict(id="portafolio", h="Mira el portafolio con lupa", toc="El portafolio", blocks=[
    ("p", "Un portafolio dice más que cualquier promesa. No te quedes con la impresión general: busca un producto parecido al tuyo y míralo de cerca. ¿Se ve la textura? ¿El color es creíble? ¿Hay un reflejo feo en el vidrio o en el metal?"),
@@ -463,14 +462,14 @@ dict(path="/articulos/como-elegir-fotografo-de-producto/", kind="article", date=
    ("cta", "Hazme esas preguntas a mí", "Te respondo cada una por escrito, con precio y fecha.", "Pedir cotización"),
   ]),
   dict(id="precio-publico", h="Desconfía del precio escondido", toc="Precio claro", blocks=[
-   ("p", "Si para saber cuánto cuesta tienes que agendar una llamada, probablemente el precio cambia según quién pregunta. Yo publico los míos: <a href=\"/fotografia-de-producto/precios/\">Q900, Q1,200 y Q1,500 + IVA</a> por 5, 10 y 15 fotos en estudio."),
+   ("p", "Pide una cotización por escrito que diga cuántas fotos son, qué incluye y cuándo se entregan. Si el precio no viene claro, pregunta. Aquí explico <a href=\"/fotografia-de-producto/precios/\">de qué depende el precio</a> de una sesión en estudio."),
    ("quote", "Light, built for brands.", "Sebas Bregni Photography"),
   ]),
  ],
  faq=[
   ("¿Qué debo revisar en el portafolio de un fotógrafo de producto?", "Productos parecidos al tuyo, la calidad de la textura y el color, el control de reflejos en metal y vidrio, y que las series se vean consistentes."),
   ("¿Es mejor un fotógrafo con estudio propio?", "Para producto, un estudio con luz montada da más control y consistencia. Para comida o ambientes, a veces conviene ir a la locación."),
-  ("¿Cuánto cuesta un fotógrafo de producto en Guatemala?", "En mi estudio: Q900 + IVA por 5 fotos, Q1,200 + IVA por 10 y Q1,500 + IVA por 15."),
+  ("¿Cuánto cuesta un fotógrafo de producto en Guatemala?", "En mi estudio, la sesión se cotiza según el proyecto: depende de cuántas fotos finales necesitas y de cuántos productos son."),
  ],
  related=["/fotografia-de-producto/precios/", "/articulos/que-es-la-fotografia-de-producto/", "/fotografia-publicitaria/"],
  cats=[PROD, JOY],
@@ -486,7 +485,7 @@ dict(path="/articulos/que-es-la-fotografia-de-producto/", kind="article", date=D
  desc="Qué es la fotografía de producto, qué tipos existen (fondo blanco, color, bodegón, uso) y por qué un celular no alcanza para vender, explicado con fotos reales.",
  lead="Es la foto que hace el trabajo del vendedor cuando el cliente no puede tocar lo que compra. Qué es, qué tipos hay y por qué el celular se queda corto.",
  hero="g0a3455", hero_btn="Cotizar fotos de producto",
- aside="Fotos de producto en estudio: 5, 10 o 15 desde Q900 + IVA.",
+ aside="Fotos de producto en estudio: 5, 10 o 15 fotos, con cotización según tu proyecto.",
  sections=[
   dict(id="definicion", h="Una definición sin rodeos", toc="Qué es", blocks=[
    ("p", "La fotografía de producto es la que se hace para mostrar y vender un objeto: una lata, un reloj, un perfume, una cartera. Su trabajo es que el cliente entienda <strong>qué es, cómo es y por qué lo quiere</strong>, sin tenerlo en la mano."),
@@ -522,7 +521,7 @@ dict(path="/articulos/que-es-la-fotografia-de-producto/", kind="article", date=D
   ("¿Qué es la fotografía de producto?", "Es la fotografía hecha para mostrar y vender un objeto: catálogo, tienda en línea, anuncios y redes."),
   ("¿Qué tipos de fotografía de producto existen?", "Las más usadas son fondo blanco, fondo de color, bodegón o still life, detalle o macro, y producto en uso o con modelo."),
   ("¿Puedo hacer fotos de producto con el celular?", "Para empezar, sí. Para vender en serio, el celular se queda corto en reflejos, color real y consistencia entre fotos."),
-  ("¿Cuánto cuesta una sesión de fotografía de producto?", "En mi estudio, de Q900 + IVA por 5 fotos a Q1,500 + IVA por 15."),
+  ("¿Cuánto cuesta una sesión de fotografía de producto?", "Se cotiza según el proyecto: depende de cuántas fotos finales necesitas y de cuántos productos son."),
  ],
  related=["/fotografia-de-producto/precios/", "/fotografia-para-ecommerce/", "/articulos/como-elegir-fotografo-de-producto/"],
  cats=[PROD, JOY, PETS],

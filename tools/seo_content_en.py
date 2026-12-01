@@ -15,10 +15,10 @@ dict(path="/en/", kind="service", lang="en", alt="/", priority="0.9", date=D, ro
  kicker="Sebas Bregni Photography · Guatemala", serviceType="Commercial photography and film",
  h1="Photographer in Guatemala",
  title="Photographer in Guatemala for brands | Sebas Bregni Photography",
- desc="Commercial photographer and filmmaker in Guatemala: product, jewelry, watches, fashion, food and motorcycles, in studio or on location. From Q900 + VAT.",
+ desc="Commercial photographer and filmmaker in Guatemala: product, jewelry, watches, fashion, food and motorcycles, in studio or on location. Quoted per project.",
  lead="I'm Sebastián Bregni, a photographer and filmmaker in Guatemala. I light products, jewelry, fashion, food and machines for brands and agencies, in my studio or on location, and carry the same light into film.",
  hero="g0a7662", hero_btn="Get a quote",
- aside="Studio product sessions: 5, 10 or 15 photos from Q900 + VAT.",
+ aside="Studio product sessions, quoted per project.",
  sections=[
   dict(id="work", h="What I photograph", toc="What I shoot", blocks=[
    ("p", "Most of my work is for brands that need to sell something: a product on a clean backdrop, a watch in macro, a model wearing a new collection, a plate of food at its best moment. If you are a brand from abroad or an agency producing in Guatemala, this page is the short version in English. The full portfolio lives in <a href=\"/\">The Room</a>, the 3D gallery on the home page."),
@@ -36,8 +36,8 @@ dict(path="/en/", kind="service", lang="en", alt="/", priority="0.9", date=D, ro
    ("p", "In the studio I have control: five backdrops (white, red, pink, green and light blue), repeatable light and a series that looks consistent from the first frame to the last. On location I bring the light to your restaurant, your terrace or the road."),
    ("cta", "Producing in Guatemala?", "Send me the brief, the formats and your dates. I'll reply with a lighting idea and a number.", "Send my brief"),
   ]),
-  dict(id="pricing", h="Clear pricing for studio sessions", toc="Pricing", blocks=[
-   ("p", "Product sessions in the studio have fixed prices, paid per final photo, not per hour:"),
+  dict(id="pricing", h="How studio sessions are quoted", toc="Pricing", blocks=[
+   ("p", "I don't publish prices: every session is quoted per project, paid per final photo, not per hour. This is what the quote depends on:"),
    ("prices",),
    ("p", "Campaigns with models, location work and video are quoted per project. A 50% deposit books the date, two rounds of changes are included and files are delivered as high-resolution JPGs through Google Drive."),
   ]),
@@ -55,7 +55,7 @@ dict(path="/en/", kind="service", lang="en", alt="/", priority="0.9", date=D, ro
   ]),
  ],
  faq=[
-  ("How much does a photographer cost in Guatemala?", "It depends on the job. In my studio, a product session costs Q900 + VAT for 5 photos, Q1,200 + VAT for 10 and Q1,500 + VAT for 15. Campaigns, location work and video are quoted per project."),
+  ("How much does a photographer cost in Guatemala?", "It depends on the job. In my studio, every session is quoted per project: it depends on how many final photos and products you need. Campaigns, location work and video are quoted per project."),
   ("Do you work with foreign brands and agencies?", "Yes. I work with brands directly and with agencies, following their art direction or proposing the light from scratch."),
   ("Do you shoot on location or only in the studio?", "Both. Products usually go in the studio; food, hospitality and lifestyle work often happens on location."),
   ("Do you also make videos?", "Yes. I'm a photographer and filmmaker: reels and short commercial films, on their own or alongside a photo session."),
@@ -68,23 +68,23 @@ dict(path="/en/", kind="service", lang="en", alt="/", priority="0.9", date=D, ro
 
 # 32 --------------------------------------------------------------------------
 dict(path="/en/product-photography/", kind="service", lang="en", alt="/fotografia-de-producto/", priority="0.8", date=D, rooms=[],
- kicker="Service · Product photography", serviceType="Product photography", offers=True,
+ kicker="Service · Product photography", serviceType="Product photography",
  h1="Product photographer in Guatemala",
- title="Product photographer in Guatemala, from Q900 | Sebas Bregni",
- desc="Product photography in a studio in Guatemala: five backdrops, colour retouching and fixed prices for 5, 10 or 15 photos (Q900, Q1,200, Q1,500 + VAT).",
- lead="Products lit in the studio so they look like they do in your hand: true colour, controlled reflections and texture you can almost touch. Fixed prices, paid per final photo.",
+ title="Product photographer in Guatemala | Sebas Bregni",
+ desc="Product photography in a studio in Guatemala: five backdrops, colour retouching and a clear quote for each project.",
+ lead="Products lit in the studio so they look like they do in your hand: true colour, controlled reflections and texture you can almost touch. Quoted per project, paid per final photo.",
  hero="mg-1864", hero_btn="Quote my product shoot",
- aside="5 photos Q900 · 10 photos Q1,200 · 15 photos Q1,500. Plus VAT.",
+ aside="Studio product sessions, quoted per project.",
  sections=[
   dict(id="approach", h="A product photo has a job to do", toc="The approach", blocks=[
    ("p", "A product photo is not there to be pretty. It has to make someone stop, understand what they are looking at and want it. On an online store nobody can pick the product up, so the photo does it for them: the size, the material, the real colour."),
    ("p", "That is why I build the light around the object. Glossy plastic, brushed metal, glass and fabric each reflect light differently, and the setup changes with them."),
    ("quote", "If you have to explain the photo, the light didn't do its job."),
   ]),
-  dict(id="packages", h="Three packages, one fixed price", toc="Prices", blocks=[
+  dict(id="packages", h="What the price depends on", toc="Pricing", blocks=[
    ("prices",),
-   ("p", "The price per photo drops as you order more: Q180 in the 5 photo package, Q120 in the 10 and Q100 in the 15. With 12% VAT the totals are Q1,008, Q1,344 and Q1,680. Changing backdrops costs nothing extra; every final photo counts as one."),
-   ("cta", "Not sure which package fits?", "Send me a phone photo of your products and I'll tell you how many shots you need.", "Ask for a recommendation"),
+   ("p", "The more photos you shoot in one session, the less each one costs, because the light and set are built once. Every final photo counts as one, whatever the backdrop."),
+   ("cta", "Not sure how many photos you need?", "Send me a phone photo of your products and I'll tell you how many shots you need.", "Ask for a recommendation"),
   ]),
   dict(id="backdrops", h="Five backdrops, plenty of looks", toc="Backdrops", blocks=[
    ("p", "The studio has five backdrops: <strong>white, red, pink, green and light blue</strong>. White is the standard for marketplaces and product listings. Colour is for ads, social media and launches, where the product has to stand out in a feed."),
@@ -98,11 +98,11 @@ dict(path="/en/product-photography/", kind="service", lang="en", alt="/fotografi
              "<strong>Colour retouching</strong> on every delivered photo.",
              "<strong>Delivery through Google Drive</strong> as high-resolution JPGs."]),
    ("img", "g0a8317", "Product with a pet in the studio: a harness and leash on a beige backdrop."),
-   ("facts", [("50%", "deposit to book the date"), ("2", "rounds of changes included"), ("Q150", "per extra round, from the third"), ("JPG", "high resolution, no RAW files")]),
+   ("facts", [("50%", "deposit to book the date"), ("2", "rounds of changes included"), ("JPG", "high resolution, no RAW files")]),
   ]),
   dict(id="process", h="How a session works", toc="The process", blocks=[
    ("steps", [("Brief", "What you sell, where the photos will be used and how many you need."),
-              ("Quote and booking", "Package, backdrop and date. A 50% deposit holds the date."),
+              ("Quote and booking", "Number of photos, backdrop and date. A 50% deposit holds the date."),
               ("Studio session", "You bring the products and, if it applies, the pet."),
               ("Selection and delivery", "You choose, I grade the colour and deliver by Google Drive.")]),
    ("p", "Jewelry and watches get their own care: macro, reflections and dust under control. Bigger campaigns with models, location or video are quoted per project. The Spanish guide on <a href=\"/fotografia-de-producto/precios/\">product photography prices</a> has more detail."),
@@ -110,11 +110,11 @@ dict(path="/en/product-photography/", kind="service", lang="en", alt="/fotografi
   ]),
  ],
  faq=[
-  ("How much does product photography cost in Guatemala?", "In my studio, Q900 + VAT for 5 photos, Q1,200 + VAT for 10 and Q1,500 + VAT for 15, with colour retouching and delivery through Google Drive."),
+  ("How much does product photography cost in Guatemala?", "In my studio, a session is quoted per project: it depends on how many final photos and products you need, with colour retouching and delivery through Google Drive."),
   ("Do you charge per hour?", "No. I charge per final delivered photo, so you know the total before the session."),
   ("Can I get photos on a white background for Amazon or my online store?", "Yes. White is one of the five backdrops, along with red, pink, green and light blue."),
   ("Do you deliver RAW files?", "No. You get high-resolution JPGs with the colour already graded."),
-  ("Can I ask for changes?", "Yes. Two rounds of changes are included; from the third, each round is Q150."),
+  ("Can I ask for changes?", "Yes. Two rounds of changes are included; from the third, each extra round is quoted separately."),
  ],
  related=["/en/", "/en/videographer-guatemala/", "/fotografia-de-producto/precios/"],
  cats=[PROD_ES, JOY_ES, ("Product with pets (ES)", "/fotografia-de-producto/con-mascotas/")],

@@ -16,7 +16,7 @@ CATX = {
 "objects": dict(
  kicker="Servicio · Estudio en Guatemala", serviceType="Fotografía de producto", offers=True,
  hero_btn="Cotizar fotos de producto", guide_h="Fotografía de producto, explicada por quien la hace",
- aside="5 fotos Q900 · 10 fotos Q1,200 · 15 fotos Q1,500. Más IVA.",
+ aside="Sesión de producto en estudio, con cotización según tu proyecto.",
  sections=[
   dict(id="para-que", h="Para qué sirve una buena foto de producto", toc="Para qué sirve", blocks=[
    ("p", "Tu producto puede ser el mejor de la góndola y aun así perder en Instagram por una foto plana. La fotografía de producto existe para eso: para que alguien que nunca lo ha tenido en la mano entienda <strong>qué es, de qué está hecho y por qué lo quiere</strong>."),
@@ -33,14 +33,14 @@ CATX = {
   ]),
   dict(id="fondos", h="Cinco fondos en el estudio", toc="Fondos y estilos", blocks=[
    ("p", "En el estudio hay cinco fondos: <strong>blanco, rojo, rosado, verde y celeste</strong>. El blanco es el de siempre para e-commerce y marketplaces. Los de color sirven para campañas y redes, cuando la foto tiene que parar el scroll. Si dudas entre uno y otro, lee <a href=\"/articulos/fondo-blanco-packshot-o-lifestyle/\">fondo blanco, packshot o lifestyle</a>."),
-   ("facts", [("5", "fondos: blanco, rojo, rosado, verde y celeste"), ("Q0", "extra por cambiar de fondo"), ("1", "foto final = una foto, sin importar el fondo")]),
+   ("facts", [("5", "fondos: blanco, rojo, rosado, verde y celeste"), ("1", "foto final = una foto, sin importar el fondo")]),
    ("p", "También hago <strong>bodegón o still life</strong>: el producto acompañado de objetos, flores o materiales que cuentan algo de la marca. Y si tu marca tiene mascota, la <a href=\"/fotografia-de-producto/con-mascotas/\">foto de producto con mascota</a> va incluida en los paquetes."),
    ("cta", "¿Qué fondo le queda a tu producto?", "Mándame una foto con el celular y te digo qué fondo y qué luz le funcionan.", "Pedir recomendación"),
   ]),
-  dict(id="precios", h="Precios de fotografía de producto", toc="Precios", blocks=[
-   ("p", "La sesión de producto en estudio tiene precio cerrado. Eliges cuántas fotos finales necesitas:"),
+  dict(id="precios", h="Cuánto cuesta la fotografía de producto", toc="Precio", blocks=[
+   ("p", "No publico precios: la sesión de producto en estudio se cotiza según el proyecto. Esto es lo que la define:"),
    ("prices",),
-   ("p", "Anticipo del 50% para reservar, dos rondas de cambios incluidas (desde la tercera, Q150 por ronda) y entrega en JPG de alta resolución por Google Drive, sin RAW. El detalle completo está en <a href=\"/fotografia-de-producto/precios/\">precios de fotografía de producto</a>, y de qué depende el precio en <a href=\"/articulos/cuanto-cuesta-la-fotografia-de-producto/\">cuánto cuesta la fotografía de producto</a>."),
+   ("p", "Anticipo del 50% para reservar, dos rondas de cambios incluidas (desde la tercera, se cotizan aparte) y entrega en JPG de alta resolución por Google Drive, sin RAW. El detalle completo está en <a href=\"/fotografia-de-producto/precios/\">precios de fotografía de producto</a>, y de qué depende el precio en <a href=\"/articulos/cuanto-cuesta-la-fotografia-de-producto/\">cuánto cuesta la fotografía de producto</a>."),
    ("quote", "Pagas por fotos terminadas, no por horas en el estudio."),
   ]),
   dict(id="sesion", h="Cómo es una sesión", toc="La sesión, paso a paso", blocks=[
@@ -54,12 +54,12 @@ CATX = {
   ]),
  ],
  faq=[
-  ("¿Cuánto cuesta la fotografía de producto en Guatemala?", "En mi estudio: Q900 + IVA por 5 fotos, Q1,200 + IVA por 10 y Q1,500 + IVA por 15. Incluye retoque de color y entrega por Google Drive."),
+  ("¿Cuánto cuesta la fotografía de producto en Guatemala?", "En mi estudio, la sesión se cotiza según el proyecto: depende de cuántas fotos finales necesitas y de cuántos productos son. Incluye retoque de color y entrega por Google Drive."),
   ("¿Qué incluye la sesión de fotografía de producto?", "Producto en estudio, producto con mascota si lo necesitas, retoque de color, manejo básico de la mascota y entrega en JPG de alta resolución por Google Drive."),
   ("¿Puedo elegir el color del fondo?", "Sí. Hay cinco fondos: blanco, rojo, rosado, verde y celeste. Cambiar de fondo no cuesta extra."),
   ("¿Hacen fotos de producto con fondo blanco para tienda en línea?", "Sí, es de lo que más se pide. Fondo blanco limpio, con la misma luz en todo el catálogo. Más detalle en <a href=\"/fotografia-para-ecommerce/\">fotografía para e-commerce</a>."),
   ("¿Entregan los archivos RAW?", "No. Se entregan JPG de alta resolución con el color trabajado."),
-  ("¿Cuántas rondas de cambios incluye?", "Dos. Desde la tercera, cada ronda cuesta Q150."),
+  ("¿Cuántas rondas de cambios incluye?", "Dos. Desde la tercera, cada ronda se cotiza aparte."),
  ],
  related=["/fotografia-de-producto/fondo-blanco/", "/articulos/cuanto-cuesta-la-fotografia-de-producto/", "/fotografia-de-producto/precios/", "/articulos/fotos-para-tienda-en-linea/", "/fotografia-para-ecommerce/",
           "/articulos/que-es-la-fotografia-de-producto/", "/articulos/como-elegir-fotografo-de-producto/"],
@@ -70,7 +70,7 @@ CATX = {
 "jewelry": dict(
  kicker="Servicio · Joyería y relojes", serviceType="Fotografía de joyería y relojes",
  hero_btn="Cotizar fotos de joyería", guide_h="Cómo se fotografía la joyería y los relojes",
- aside="Joyería en estudio con los paquetes de producto: desde Q900 + IVA.",
+ aside="Joyería en estudio, con cotización según tu proyecto.",
  sections=[
   dict(id="lo-dificil", h="Por qué la joyería es lo más difícil de fotografiar", toc="Lo difícil", blocks=[
    ("p", "Una joya es pequeña, brilla y refleja todo lo que tiene enfrente, incluida la cámara. Un anillo de plata puede salir gris, un diamante puede salir apagado y un reloj puede mostrar el estudio entero en el cristal. Por eso la fotografía de joyería es un trabajo de <strong>control de reflejos</strong> más que de disparar. Lo explico paso a paso en <a href=\"/articulos/como-se-fotografia-la-joyeria/\">cómo se fotografía la joyería</a>."),
@@ -97,7 +97,7 @@ CATX = {
    ("p", "Las fechas fuertes de la joyería (Navidad, San Valentín, Día de la Madre) piden fotos listas con semanas de anticipación. Conviene reservar la sesión antes de que empiece la temporada."),
   ]),
   dict(id="precio", h="Precio y cómo reservar", toc="Precio", blocks=[
-   ("p", "Las piezas fotografiadas en estudio entran en los paquetes de producto: <strong>5 fotos por Q900, 10 por Q1,200 y 15 por Q1,500, más IVA</strong>, con retoque de color y entrega por Google Drive. Una campaña con modelo, locación o video se cotiza a medida. Todo está explicado en <a href=\"/precios/\">precios</a>."),
+   ("p", "Las piezas fotografiadas en estudio entran en las sesiones de producto, que <strong>se cotizan según el número de piezas y fotos finales</strong>, con retoque de color y entrega por Google Drive. Una campaña con modelo, locación o video se cotiza a medida. En <a href=\"/precios/\">precios</a> explico de qué depende."),
    ("steps", [("Me escribes", "Cuántas piezas, qué tipo (anillos, relojes, collares) y para qué las necesitas."),
               ("Cotización", "Paquete o propuesta a medida, con la fecha."),
               ("Sesión y entrega", "Fotografío en estudio, retoco el color y te entrego en alta resolución.")]),
@@ -105,7 +105,7 @@ CATX = {
   ]),
  ],
  faq=[
-  ("¿Cuánto cuesta la fotografía de joyería?", "Las piezas en estudio entran en los paquetes de producto: Q900 + IVA por 5 fotos, Q1,200 + IVA por 10 y Q1,500 + IVA por 15. Campañas con modelo o locación se cotizan a medida."),
+  ("¿Cuánto cuesta la fotografía de joyería?", "Las piezas en estudio entran en los paquetes de producto, que se cotizan según el proyecto. Campañas con modelo o locación se cotizan a medida."),
   ("¿Cómo se fotografía la joyería para que brille sin reflejos?", "Controlando qué refleja cada superficie: franjas de luz sobre el metal, fondos que dan profundidad y la cámara fuera del reflejo. Es un trabajo de luz, no de filtro."),
   ("¿Fotografían relojes?", "Sí: esfera, perfil de la caja, correa y detalle macro. También video corto del reloj para redes."),
   ("¿Pueden fotografiar la joyería puesta en una modelo?", "Sí. Las sesiones con modelo se cotizan a medida porque incluyen a la modelo y, si hace falta, maquillaje."),
@@ -151,12 +151,12 @@ CATX = {
               ("Uso de las fotos", "Menú impreso, delivery, redes, web o todo junto."),
               ("Lugar y horario", "En tu cocina, en un horario en que los platos puedan salir recién hechos."),
               ("Cotización", "Te mando el precio por el número de fotos finales.")]),
-   ("p", "Para producto empacado (salsas, café, snacks) en estudio aplican los paquetes de <a href=\"/fotografia-de-producto/precios/\">fotografía de producto</a>, desde Q900 + IVA."),
+   ("p", "Para producto empacado (salsas, café, snacks) en estudio aplican los paquetes de <a href=\"/fotografia-de-producto/precios/\">fotografía de producto</a>, con cotización según tu proyecto."),
    ("cta", "Que tu comida se vea como sabe.", "Mándame la lista de platos y la fecha. Te respondo con un número.", "Pedir cotización"),
   ]),
  ],
  faq=[
-  ("¿Cuánto cobra un fotógrafo de comida en Guatemala?", "Depende de cuántos platos y fotos finales necesitas y de si la sesión es en tu local. Se cotiza a medida. Producto empacado en estudio sigue los paquetes de producto desde Q900 + IVA."),
+  ("¿Cuánto cobra un fotógrafo de comida en Guatemala?", "Depende de cuántos platos y fotos finales necesitas y de si la sesión es en tu local. Se cotiza a medida. Producto empacado en estudio sigue los paquetes de producto, con cotización según tu proyecto."),
   ("¿La sesión se hace en mi restaurante?", "Sí, normalmente en tu cocina y tu salón, para que los platos salgan recién hechos y se vea el lugar."),
   ("¿Qué fotos necesita un restaurante?", "Los platos principales del menú, bebidas y postres, el ambiente del local y algunas de proceso o del equipo. Con eso cubres menú, delivery, Google y redes."),
   ("¿Incluyen food styling?", "Se habla al cotizar. Si el plato necesita estilismo especial, lo incluimos en la propuesta."),
@@ -201,12 +201,12 @@ CATX = {
               ("Modelo, maquillaje y fondo", "Definimos quién modela, si hace falta maquillaje y en qué fondos."),
               ("Sesión en estudio", "Un look tras otro, con la luz armada para cada estilo."),
               ("Entrega", "JPG de alta resolución con color trabajado, por Google Drive.")]),
-   ("p", "Una sesión de moda se cotiza a medida, porque depende del número de looks, de la modelo y del maquillaje. Si solo necesitas la prenda o el accesorio sin modelo, aplican los paquetes de <a href=\"/fotografia-de-producto/precios/\">producto en estudio</a>, desde Q900 + IVA."),
+   ("p", "Una sesión de moda se cotiza a medida, porque depende del número de looks, de la modelo y del maquillaje. Si solo necesitas la prenda o el accesorio sin modelo, aplican los paquetes de <a href=\"/fotografia-de-producto/precios/\">producto en estudio</a>, con cotización según tu proyecto."),
    ("cta", "Tu colección, puesta en alguien.", "Mándame los looks y la fecha. Te respondo con propuesta y precio.", "Pedir cotización"),
   ]),
  ],
  faq=[
-  ("¿Cuánto cobra un fotógrafo de moda en Guatemala?", "Una sesión de moda con modelo se cotiza a medida según looks, fotos finales, modelo y maquillaje. Prendas o accesorios sin modelo siguen los paquetes de producto desde Q900 + IVA."),
+  ("¿Cuánto cobra un fotógrafo de moda en Guatemala?", "Una sesión de moda con modelo se cotiza a medida según looks, fotos finales, modelo y maquillaje. Prendas o accesorios sin modelo siguen los paquetes de producto, con cotización según tu proyecto."),
   ("¿Ustedes consiguen a la modelo?", "Se define en la cotización. Si tu marca ya tiene modelo, trabajamos con ella; si no, lo resolvemos dentro de la propuesta."),
   ("¿Hacen fotos de ropa para tienda en línea?", "Sí: fondo limpio, color real y el mismo encuadre en todas las prendas. Más detalle en <a href=\"/fotografia-para-marcas-de-ropa/\">fotografía para marcas de ropa</a>."),
   ("¿Hacen fotografía de belleza y cosméticos?", "Sí, con modelo o solo producto: perfumes, maquillaje y cuidado de la piel."),
@@ -311,7 +311,7 @@ CATX = {
 "animals": dict(
  kicker="Servicio · Perros y gatos en estudio", serviceType="Fotografía de mascotas",
  hero_btn="Cotizar una sesión", guide_h="Fotografía de mascotas en estudio",
- aside="Producto con mascota incluido en los paquetes desde Q900 + IVA.",
+ aside="Producto con mascota incluido en la sesión de producto, con cotización según tu proyecto.",
  sections=[
   dict(id="paciencia", h="Paciencia, luz y expresiones reales", toc="Cómo trabajo", blocks=[
    ("p", "Un perro no posa y un gato menos. La foto sale cuando el animal está tranquilo, cuando confía en el lugar y cuando la luz ya está lista para el segundo exacto en que mira a la cámara. Por eso la sesión se hace sin prisa y con la luz armada antes de que entre la mascota."),
@@ -337,7 +337,7 @@ CATX = {
  ],
  faq=[
   ("¿Hacen sesiones de fotos de mascotas en estudio?", "Sí, perros y gatos en estudio, sobre fondo negro o blanco."),
-  ("¿Cuánto cuesta una sesión de fotos de mascotas?", "La foto de producto con mascota va en los paquetes de producto: Q900 + IVA por 5 fotos, Q1,200 + IVA por 10 y Q1,500 + IVA por 15. Las sesiones de retrato de mascotas se cotizan según las fotos que quieras."),
+  ("¿Cuánto cuesta una sesión de fotos de mascotas?", "La foto de producto con mascota va en la sesión de producto, que se cotiza según el proyecto: depende de cuántas fotos finales necesitas y de cuántos productos son. Las sesiones de retrato de mascotas se cotizan según las fotos que quieras."),
   ("¿Qué pasa si mi mascota está nerviosa?", "Vamos a su ritmo. Hacemos pausas, usamos premios y la luz ya está armada para no perder el momento."),
   ("¿Pueden fotografiar productos para mascotas puestos en el animal?", "Sí, es un servicio incluido en los paquetes de producto, con manejo básico de la mascota."),
  ],

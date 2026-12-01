@@ -12,7 +12,7 @@ Block types inside a section's "blocks":
   ("pair", id1, id2, caption)     two photos side by side
   ("list", [html, ...])           bullet list
   ("steps", [(title, html), ...]) numbered steps
-  ("prices",)                     studio packages from the master .md (Q900 / Q1,200 / Q1,500 + IVA)
+  ("prices",)                     what a studio session includes, no figures (no prices are published)
   ("facts", [(big, small), ...])  row of short real facts
   ("links", [path, ...])          cards to other guides
   ("video", film_id, caption)     one film from /videos (poster, controls, VideoObject schema)
@@ -39,20 +39,22 @@ STR = {
  "es": dict(html="es", locale="es_GT", skip="Saltar al contenido", nav=("Galería", "Acerca de", "Artículos", "Cotizar"), navlbl="Principal",
             route="Ruta", home=("Inicio", "/"), arts=("Artículos", "/articulos/"), service="Servicio", article="Artículo", by="Sebastián Bregni",
             mins="min de lectura", updated="Actualizado", start="Empezar a leer", quote="Pedir cotización", toc="Índice",
-            tocof_a="Índice del artículo", tocof_s="Índice del contenido", aside="Fotografía de producto en estudio desde Q900 + IVA.",
+            tocof_a="Índice del artículo", tocof_s="Índice del contenido", aside="Fotografía de producto en estudio, con cotización según tu proyecto.",
             aside_btn="Cotizar", more="Sigue leyendo", cats="Portafolio por categoría", gallery="Ver la galería", fab="Cotizar",
             footer="Guatemala", ctak="Cotiza tu sesión", ctalbl="Cotizar", ig="Escribir por Instagram", faq="Preguntas frecuentes",
-            photos="fotos", vat="IVA", per="por foto", withvat="con IVA", best="Mejor precio por foto", inc="Los tres incluyen:",
+            inc="Toda sesión incluye:", quoted="Se cotiza según el proyecto.",
+            depends=[("Fotos finales", "Cuántas fotos terminadas necesitas."), ("Productos", "Cuántas piezas son y qué tan difícil es su superficie."), ("Set y extras", "Fondos, mascota, modelo, locación o video.")],
             includes=None, pack="Sesión de producto en estudio", packn="{n} fotos de producto en estudio",
             end=("Hablemos de tu próxima foto.", "Cuéntame qué producto tienes, cuántas fotos necesitas y para cuándo. Te respondo con una cotización clara."),
             job="Fotógrafo y filmmaker", country="Guatemala"),
  "en": dict(html="en", locale="en_US", skip="Skip to content", nav=("Work", "About", "Journal", "Get a quote"), navlbl="Main",
             route="Breadcrumb", home=("Home", "/en/"), arts=("Journal", "/articulos/"), service="Service", article="Article", by="Sebastián Bregni",
             mins="min read", updated="Updated", start="Start reading", quote="Get a quote", toc="Contents",
-            tocof_a="Article contents", tocof_s="Page contents", aside="Studio product photography from Q900 + VAT.",
+            tocof_a="Article contents", tocof_s="Page contents", aside="Studio product photography, quoted per project.",
             aside_btn="Get a quote", more="Keep reading", cats="Portfolio by category", gallery="See the work", fab="Quote",
             footer="Guatemala", ctak="Book a shoot", ctalbl="Get a quote", ig="Message on Instagram", faq="Frequently asked questions",
-            photos="photos", vat="VAT", per="per photo", withvat="with VAT", best="Best price per photo", inc="All three include:",
+            inc="Every session includes:", quoted="Each project is quoted on its own.",
+            depends=[("Final photos", "How many finished photos you need."), ("Products", "How many pieces and how tricky their surface is."), ("Set and extras", "Backdrops, pet, model, location or video.")],
             includes=["Product in the studio", "Product with a pet", "Colour retouching", "Basic pet handling", "Delivery via Google Drive"],
             pack="Studio product session", packn="{n} studio product photos",
             end=("Let's talk about your next photo.", "Tell me what you sell, how many photos you need and when. I'll reply with a clear quote."),
@@ -61,8 +63,6 @@ STR = {
 MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 L = lambda G: STR[G.get("lang", "es")]
 
-# Real prices: SEBAS-BREGNI-PROYECTO.md, "Cotización plantilla". Change them only there and here.
-PACKS = [(5, 900), (10, 1200), (15, 1500)]
 INCLUDES = ["Producto en estudio", "Producto con mascota", "Retoque de color",
             "Manejo básico de la mascota", "Entrega por Google Drive"]
 
@@ -168,6 +168,7 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:12px;l
 .pk .v{font-family:var(--serif);font-size:clamp(34px,4vw,46px);line-height:1}
 .pk .v small{font-family:var(--sans);font-size:13px;color:var(--mute)}
 .pk .u{font-size:13px;color:var(--mute)}
+.pk .d{font-family:var(--serif);font-size:clamp(24px,2.6vw,30px);line-height:1.1}
 .inc{font-size:14px;color:var(--mute);margin-bottom:26px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin:36px 0}
 .facts div{background:var(--bg);padding:22px 18px}
@@ -187,7 +188,7 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:12px;l
 .faq details p{color:#d4d4d4;padding:0 0 22px;margin:0;max-width:62ch}
 .glinks{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:24px 14px;margin:26px 0}
 .glinks a{text-decoration:none;display:block}
-.glinks img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:var(--surf);transition:opacity .3s}
+.glinks img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:var(--surf);transition:opacity .3s}
 .glinks a:hover img{opacity:.82}
 .glinks .k{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 .glinks .t{display:block;font-family:var(--serif);font-size:24px;line-height:1.08;margin-top:4px}
@@ -207,6 +208,7 @@ footer{padding:32px 0 48px;font-size:12px;letter-spacing:.12em;text-transform:up
 .cover{overflow:hidden}.cover img{transform:scale(1.04);transition:transform 1.6s var(--ease)}
 .cover.in img{transform:none}
 @media (max-width:640px){.nav a:not(:last-child){display:none}.prices{grid-template-columns:1fr}.pair{gap:8px}
+ .ph img{width:auto;max-width:100%;max-height:65vh;max-height:65svh;margin:0 auto}.vid.tall video{max-height:70vh;max-height:70svh}.cover img{max-height:62vh;max-height:62svh}
  .hero-cta{flex-wrap:wrap}.crumbs{margin-top:8px}.crumbs a[aria-current],.crumbs span:last-of-type{display:none}.lead{font-size:17px}.ph.wide{margin-left:0;margin-right:0}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}
  *,*::before,*::after{transition:none!important;animation:none!important}
@@ -254,6 +256,7 @@ def _img(IMGS, i, size=1600):
 def _imgtag(IMGS, ALT, i, sizes="(max-width:1000px) 100vw, 700px", lazy=True, alt=None, prio=False):
     m = IMGS[i]
     big = _img(IMGS, i)
+    sizes = "(max-width:760px) 260px, " + sizes  # phones get the 800 version (photos are capped at ~65vh there)
     w = min(m["w"], max(m["sizes"]))
     h = round(m["h"] * w / m["w"])
     a = alt if alt is not None else ALT.get(i, "")
@@ -310,17 +313,12 @@ def _block(b, IMGS, ALT, G, gidx):
     if t == "facts":
         return '<div class="facts rv">' + "".join(f"<div><b>{a}</b><span>{c}</span></div>" for a, c in b[1]) + "</div>"
     if t == "prices":
+        # No prices are published on the site (Sebas, 1 dic 2026): show what the quote depends on.
         S = L(G)
         inc_list = S["includes"] or INCLUDES
-        cards = []
-        for n, q in PACKS:
-            hl = n == 15
-            cards.append(f'<div class="pk{" hl" if hl else ""}">'
-                         f'{"<span class=tag>" + S["best"] + "</span>" if hl else ""}'
-                         f'<span class="q">{n} {S["photos"]}</span><span class="v">{_fmt(q)} <small>+ {S["vat"]}</small></span>'
-                         f'<span class="u">{_fmt(q // n)} {S["per"]} · {_fmt(round(q * 1.12))} {S["withvat"]}</span></div>')
-        return (f'<div class="prices rv">{"".join(cards)}</div><p class="inc">{S["inc"]} '
-                + ", ".join(x[0].lower() + x[1:] if k else x for k, x in enumerate(inc_list)) + ".</p>")
+        cards = "".join(f'<div class="pk"><span class="d">{esc(a)}</span><span class="u">{esc(c)}</span></div>' for a, c in S["depends"])
+        return (f'<div class="prices rv">{cards}</div><p class="inc">{S["inc"]} '
+                + ", ".join(x[0].lower() + x[1:] for x in inc_list) + f'. {S["quoted"]}</p>')
     if t == "links":
         return '<ul class="glinks">' + "".join(_gcard(gidx[p], IMGS, ALT, "350px") for p in b[1] if p in gidx) + "</ul>"
     raise ValueError(t)
@@ -381,14 +379,6 @@ def render_one(G, IMGS, ALT, gidx, ROOT, today):
         svc = {"@type": "Service", "@id": url + "#service", "name": G["h1"], "serviceType": G.get("serviceType", G["h1"]),
                "description": G["desc"], "url": url, "provider": {"@id": BASE + "/#studio"},
                "areaServed": {"@type": "Country", "name": "Guatemala"}, "image": [BASE + u for u, _ in images]}
-        if G.get("offers"):
-            svc["offers"] = {"@type": "AggregateOffer", "priceCurrency": "GTQ", "lowPrice": PACKS[0][1], "highPrice": PACKS[-1][1],
-                             "offerCount": len(PACKS)}
-            svc["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": S["pack"], "itemListElement": [
-                {"@type": "Offer", "name": S["packn"].format(n=n), "price": q, "priceCurrency": "GTQ",
-                 "priceSpecification": {"@type": "UnitPriceSpecification", "price": q, "priceCurrency": "GTQ", "valueAddedTaxIncluded": False},
-                 "itemOffered": {"@type": "Service", "name": S["packn"].format(n=n), "description": ", ".join(S["includes"] or INCLUDES)}}
-                for n, q in PACKS]}
         graph.append(svc)
         graph.append({"@type": "WebPage", "@id": url, "url": url, "name": G["title"], "description": G["desc"], "inLanguage": S["html"],
                       "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": url + "#service"},
@@ -539,6 +529,7 @@ CAT_CSS = """
 .grid figure{break-inside:avoid;margin:0 0 16px}
 .grid img,.grid video{display:block;width:100%;height:auto;background:var(--surf)}
 .grid figcaption{font-size:13px;color:var(--mute);padding:8px 0 4px}
+@media (max-width:640px){.grid img,.grid video{width:auto;max-width:100%;max-height:65vh;max-height:65svh;margin:0 auto}.grid figcaption{text-align:center}}
 .guide-start{margin-top:88px;padding-top:36px;border-top:1px solid var(--line)}
 .guide-start .kicker{display:block}
 .guide-start h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1;margin-top:14px;max-width:20ch}
@@ -566,7 +557,7 @@ def render_long(X, IMGS, ALT, gidx, is_art=False):
            f'<button class="toc-bar" type="button" aria-expanded="false" aria-controls="toc-list" data-first="{first}"><span class="lbl">Índice</span>'
            f'<span class="cur">{first}</span><span class="pct" aria-hidden="true">0%</span><span class="chev" aria-hidden="true"></span><span class="toc-line" aria-hidden="true"></span></button>'
            f'<ol class="toc-list" id="toc-list">{toc}</ol>'
-           f'<div class="toc-aside-cta">{esc(X.get("aside", "Fotografía de producto en estudio desde Q900 + IVA."))}<br><a href="/#contact" data-cta="aside">Cotizar</a></div>'
+           f'<div class="toc-aside-cta">{esc(X.get("aside", "Fotografía de producto en estudio, con cotización según tu proyecto."))}<br><a href="/#contact" data-cta="aside">Cotizar</a></div>'
            f'</aside><article>{"".join(body)}</article></div>')
     faq = None
     if X.get("faq"):

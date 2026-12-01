@@ -20,8 +20,8 @@ global.window={};require(process.argv[1]);console.log(JSON.stringify(window.IMAG
 CAT = {
  "objects": dict(slug="fotografia-de-producto", h1="Fotografía de producto",
    title="Fotografía de producto en Guatemala | Sebas Bregni Photography",
-   desc="Fotografía de producto en estudio en Guatemala: fondo blanco o de color, bodegón y fotos para e-commerce. Paquetes desde Q900 + IVA. Sebas Bregni.",
-   intro="Fotografía de producto y bodegón en estudio, en Guatemala. Luz, reflejo, textura y color para marcas, catálogos, e-commerce y redes sociales. Paquetes desde Q900 + IVA."),
+   desc="Fotografía de producto en estudio en Guatemala: fondo blanco o de color, bodegón y fotos para e-commerce. Cotización según tu proyecto. Sebas Bregni.",
+   intro="Fotografía de producto y bodegón en estudio, en Guatemala. Luz, reflejo, textura y color para marcas, catálogos, e-commerce y redes sociales. Cotización según tu proyecto."),
  "jewelry": dict(slug="fotografia-de-joyeria-y-relojes", h1="Fotografía de joyería y relojes",
    title="Fotografía de joyería y relojes en Guatemala | Sebas Bregni Photography",
    desc="Fotógrafo de joyería y relojes en Guatemala: macro, detalle y campañas en estudio para joyerías y marcas de relojes. Sebas Bregni Photography.",
@@ -208,6 +208,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:36px;margin:72px 0 24px}
 .grid figure{break-inside:avoid;margin:0 0 16px}
 .grid img,.grid video{display:block;width:100%;height:auto;background:#181818}
 .grid figcaption{font-size:13px;color:var(--stone);padding:8px 0 4px}
+@media (max-width:640px){.grid img,.grid video{width:auto;max-width:100%;max-height:65vh;max-height:65svh;margin:0 auto}.grid figcaption{text-align:center}}
 .more{border-top:1px solid #262626;margin-top:96px;padding:48px 0}
 .more h2{margin-top:0;font-size:28px}
 .more ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
@@ -243,7 +244,7 @@ def page(r):
             h = round(m["h"] * 1600 / m["w"]) if m["w"] > 1600 else m["h"]
             wd = min(m["w"], 1600)
             parts.append(f'<figure><img src="{img_url(i)}" srcset="{img_url(i,800)} 800w, {img_url(i)} 1600w" '
-                         f'sizes="(max-width:700px) 100vw, 33vw" width="{wd}" height="{h}" loading="lazy" decoding="async" '
+                         f'sizes="(max-width:700px) 260px, 33vw" width="{wd}" height="{h}" loading="lazy" decoding="async" '
                          f'alt="{esc(a)}"><figcaption>{esc(a)}</figcaption></figure>')
             images.append((img_url(i), a))
         parts.append('</div>')
@@ -282,13 +283,6 @@ def page(r):
         {"@type": "Person", "@id": BASE + "/#sebastian", "name": "Sebastián Bregni", "jobTitle": "Fotógrafo y filmmaker",
          "url": BASE + "/", "sameAs": ["https://www.instagram.com/sebasbregni_photography/"]},
     ]
-    if X.get("offers"):
-        graph[0]["offers"] = {"@type": "AggregateOffer", "priceCurrency": "GTQ", "lowPrice": PACKS[0][1],
-                              "highPrice": PACKS[-1][1], "offerCount": len(PACKS)}
-        graph[0]["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Sesión de producto en estudio", "itemListElement": [
-            {"@type": "Offer", "name": f"{n} fotos de producto en estudio", "price": q, "priceCurrency": "GTQ",
-             "priceSpecification": {"@type": "UnitPriceSpecification", "price": q, "priceCurrency": "GTQ", "valueAddedTaxIncluded": False},
-             "url": BASE + "/fotografia-de-producto/precios/"} for n, q in PACKS]}
     if faq:
         graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": faq})
     graph.append({"@type": "BreadcrumbList", "itemListElement": [
@@ -367,7 +361,7 @@ from seo_content_en import EN  # páginas en inglés (/en/...)
 GUIDES = GUIDES + SERVICIOS + EN
 from seo_articles import ARTICLES  # artículos del blog (tanda 2 en adelante)
 GUIDES = GUIDES + [g for g in ARTICLES if g["path"] not in {x["path"] for x in GUIDES}]
-from seo_guides import render_guides, guide_cards, render_long, words_of, _gcard, _date, PACKS, CAT_CSS
+from seo_guides import render_guides, guide_cards, render_long, words_of, _gcard, _date, CAT_CSS
 from seo_guides import CSS as GCSS, JS as GJS
 from seo_categories import CATX
 VIDS = json.loads(subprocess.check_output(["node", "-e", """
@@ -390,7 +384,7 @@ def card_img(r):
             if w.get("img") in IMGS:
                 i = w["img"]; m = IMGS[i]
                 return (f'<img src="{img_url(i, 800)}" srcset="{img_url(i,800)} 800w, {img_url(i)} 1600w" '
-                        f'sizes="(max-width:700px) 100vw, 33vw" width="800" height="1000" loading="lazy" decoding="async" '
+                        f'sizes="(max-width:700px) 260px, 33vw" width="800" height="1000" loading="lazy" decoding="async" '
                         f'alt="{esc(alt_for(w))}">'), img_url(i), alt_for(w)
             if w.get("film"):
                 v = w["video"]; a = FILM_ALT.get(v, "Video")
@@ -468,7 +462,7 @@ def index_page():
 <ul class="cards">{gcards}</ul>
 <h2 class="sec">Por categoría</h2>
 <ul class="cards">{''.join(cards)}</ul>
-<section class="more"><h2>¿No encuentras lo que buscas?</h2><p style="color:var(--sage);max-width:60ch">Escríbeme qué necesitas fotografiar o grabar, cuántas fotos y para cuándo. Te respondo con una cotización clara. Las sesiones de producto en estudio van de Q900 a Q1,500 + IVA.</p>
+<section class="more"><h2>¿No encuentras lo que buscas?</h2><p style="color:var(--sage);max-width:60ch">Escríbeme qué necesitas fotografiar o grabar, cuántas fotos y para cuándo. Te respondo con una cotización clara. Las sesiones de producto en estudio se cotizan según el proyecto.</p>
 <p style="display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:24px"><a class="cta" style="margin:0;font-size:24px" href="/#contact">Pedir una cotización</a><a class="cta" style="margin:0;font-size:24px" href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Escribir por Instagram</a></p></section>
 </main>
 <footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a></footer>
