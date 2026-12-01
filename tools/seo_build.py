@@ -320,6 +320,8 @@ from seo_content import GUIDES
 from seo_content_servicios import SERVICIOS  # páginas nuevas de servicio en español (tandas 2+)
 from seo_content_en import EN  # páginas en inglés (/en/...)
 GUIDES = GUIDES + SERVICIOS + EN
+from seo_articles import ARTICLES  # artículos del blog (tanda 2 en adelante)
+GUIDES = GUIDES + [g for g in ARTICLES if g["path"] not in {x["path"] for x in GUIDES}]
 from seo_guides import render_guides, guide_cards
 
 # sitemap with image entries
