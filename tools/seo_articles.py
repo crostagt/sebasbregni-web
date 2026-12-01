@@ -1124,10 +1124,252 @@ dict(path="/articulos/campana-dia-de-la-madre/", kind="article", date=D,
  end=("Mayo empieza en marzo.", "Cuéntame qué quieres vender el 10 de mayo y armamos la sesión a tiempo."),
 ),
 
+# 61 --------------------------------------------------------------------------
+dict(path="/articulos/por-que-cuesta-fotografiar-relojes/", kind="article", date=D,
+ rooms=["jewelry"],
+ kicker="Artículo · Relojes", about=["Fotografía de relojes", "Técnica fotográfica"],
+ h1="Fotos de relojes: por qué cuesta que se vean bien",
+ title="Fotos de relojes: por qué cuesta que se vean bien",
+ desc="Por qué fotografiar un reloj es tan difícil: cristal, metal pulido, esfera, la hora 10:10, polvo y escala. Cómo se resuelve en estudio, con fotos reales.",
+ lead="Un reloj reúne en pocos centímetros todo lo difícil de la fotografía de producto: un cristal que refleja, un metal que espejea, una esfera llena de detalle y polvo que se ve enorme.",
+ hero="citizen-1", card="g0a3474", hero_btn="Cotizar fotos de relojes",
+ aside="Relojes en estudio desde Q900 + IVA.",
+ sections=[
+  dict(id="cristal", h="El cristal: un espejo sobre la esfera", toc="El cristal", blocks=[
+   ("p", "Lo primero que se interpone entre la cámara y la esfera es el cristal. Curvo o plano, refleja las luces, la cámara y todo lo que hay en el estudio. Si no se controla, la esfera queda tapada por una mancha blanca o por el reflejo del propio fotógrafo."),
+   ("p", "La solución está en decidir qué se refleja: la cámara se esconde detrás de un panel negro, las luces se mueven hasta que el reflejo cae fuera de la esfera o se convierte en un degradado elegante."),
+   ("pair", "citizen-3", "g0a0005", "La esfera a través del cristal: cada reflejo está decidido."),
+  ]),
+  dict(id="metal", h="El metal: se dibuja con luz", toc="El metal", blocks=[
+   ("p", "Una caja de acero pulido no tiene color propio: es lo que refleja. Por eso el metal se ilumina con superficies grandes de luz suave que lo hacen brillar de forma continua, y con tarjetas negras que le dan bordes definidos. Así se lee el volumen de la caja y la forma de los eslabones."),
+   ("img", "citizen-1", "Un cronógrafo de perfil sobre negro: el bisel y la corona definidos con luz."),
+   ("quote", "Un reloj no tiene color. Tiene los reflejos que tú decides ponerle."),
+  ]),
+  dict(id="detalle", h="Esfera, polvo y la hora", toc="Los detalles", blocks=[
+   ("list", ["<strong>Polvo y huellas.</strong> A esta escala, una mota parece una piedra. El reloj se limpia y se manipula con guantes.",
+             "<strong>La hora.</strong> En catálogo es tradición poner las agujas cerca de las 10:10: enmarcan el logo y dejan ver la esfera.",
+             "<strong>La nitidez.</strong> En macro, la zona enfocada es delgada. A veces se unen varias tomas para que todo quede nítido.",
+             "<strong>El segundero.</strong> Si el reloj está andando, se mueve en cada toma. Hay que tenerlo en cuenta al unir fotos."]),
+   ("cta", "¿Vendes relojes?", "Mándame los modelos y para qué necesitas las fotos. Te propongo fondo, luz y paquete.", "Cotizar mis relojes"),
+  ]),
+  dict(id="escala", h="La escala y el estuche", toc="Escala y estuche", blocks=[
+   ("p", "Un reloj solo sobre fondo negro puede parecer de cualquier tamaño. En la muñeca, en la mano o en su estuche se entiende cómo es en la vida real, y la foto del estuche abierto, además, vende la experiencia de regalarlo."),
+   ("pair", "g0a3474", "cover-jewelry", "En su estuche y con correa de tela: el contexto da escala."),
+  ]),
+  dict(id="precio", h="Lo que cuesta", blocks=[
+   ("prices",),
+   ("p", "Los relojes entran en los mismos paquetes que cualquier producto. Más sobre este trabajo en " + a("/fotografia-de-relojes/", "fotografía de relojes") + " y en " + a("/articulos/como-se-fotografia-la-joyeria/", "cómo se fotografía la joyería") + "."),
+   ("quote", "Light, built for brands.", "Sebas Bregni Photography"),
+  ]),
+ ],
+ faq=[
+  ("¿Por qué es difícil fotografiar relojes?", "Porque el cristal y el metal pulido reflejan todo lo que los rodea, la esfera tiene detalles muy pequeños y cualquier polvo se ve enorme en macro."),
+  ("¿Por qué los relojes en fotos marcan las 10:10?", "Es una tradición del catálogo: las agujas enmarcan el logo y dejan ver la esfera, y la composición se ve equilibrada."),
+  ("¿Cómo se evitan los reflejos en el cristal de un reloj?", "Controlando qué se refleja: escondiendo la cámara tras un panel negro y moviendo las luces hasta que el reflejo cae fuera de la esfera."),
+  ("¿Cuánto cuesta fotografiar relojes?", "En mi estudio, Q900 + IVA por 5 fotos, Q1,200 + IVA por 10 y Q1,500 + IVA por 15."),
+ ],
+ related=["/fotografia-de-relojes/", "/articulos/como-se-fotografia-la-joyeria/", "/articulos/cuanto-cuesta-la-fotografia-de-producto/"],
+ cats=[JOY, PROD, VID],
+ end=("Cada reflejo, en su lugar.", "Cuéntame qué relojes tienes y para qué. Te respondo con fondo, luz y fecha."),
+),
+
+# 62 --------------------------------------------------------------------------
+dict(path="/articulos/fotos-de-perfume-y-cosmetica/", kind="article", date=D,
+ rooms=["people", "objects"],
+ kicker="Artículo · Belleza", about=["Fotografía de perfumes", "Fotografía de cosmética", "Fotografía de belleza"],
+ h1="Fotos de perfume y cosmética",
+ title="Fotos de perfume y cosmética: cómo se hacen | Sebas Bregni",
+ desc="Cómo se fotografían perfumes, cremas, labiales y maquillaje: vidrio, líquidos, texturas, producto solo y en modelo. Qué tomas necesita una marca de belleza.",
+ lead="Un perfume no se puede oler a través de la pantalla y un labial no se puede probar. La foto tiene que hacer ese trabajo: mostrar el vidrio, el color y la textura, y despertar el deseo.",
+ hero="g0a3507a", card="g0a3507", hero_btn="Cotizar fotos de belleza",
+ aside="Producto de belleza en estudio desde Q900 + IVA.",
+ sections=[
+  dict(id="vidrio", h="El frasco: vidrio y líquido", toc="El frasco", blocks=[
+   ("p", "Un frasco de perfume es vidrio, líquido y metal en un solo objeto. El vidrio transparente casi no se ve si no se dibuja con luz: se usan bordes oscuros o claros para marcar su forma. El líquido, en cambio, brilla cuando la luz pasa a través de él, por eso muchas veces se ilumina desde atrás."),
+   ("quote", "El vidrio no se ilumina. Se le dibujan los bordes."),
+  ]),
+  dict(id="texturas", h="Texturas: cremas, polvos y labiales", toc="Las texturas", blocks=[
+   ("p", "En cosmética, la textura vende tanto como el empaque. Un swatch de crema, un polvo compacto quebrado o un labial con su marca de uso cuentan cómo se siente el producto. Se fotografían de cerca, con luz rasante que haga visibles los relieves."),
+   ("list", ["<strong>El empaque cerrado</strong>, limpio, para la tienda.",
+             "<strong>Abierto</strong>, mostrando el producto.",
+             "<strong>La textura</strong>: swatch, gota, polvo.",
+             "<strong>El color en piel</strong>, si es maquillaje.",
+             "<strong>En uso</strong>, en modelo."]),
+  ]),
+  dict(id="en-modelo", h="El producto en la piel", toc="En modelo", blocks=[
+   ("p", "La foto de belleza en modelo muestra lo que el producto promete: el labial puesto, la piel después de la crema, el perfume como gesto. Pide luz amplia y suave, maquillaje cuidado y un retoque que respete la piel real."),
+   ("pair", "g0a3507", "g0a3507a", "Un frasco de perfume rojo en manos de la modelo y junto a los labios."),
+   ("img", "g0a3513b", "Retrato de belleza: la piel y el detalle del arete."),
+   ("cta", "¿Tienes una marca de belleza?", "Cuéntame qué productos son y si necesitas también fotos en modelo. Te armo la propuesta.", "Cotizar mi marca"),
+  ]),
+  dict(id="color", h="Fondo y color", toc="Fondo y color", blocks=[
+   ("p", "Las marcas de belleza suelen tener una paleta muy definida, y el fondo puede ser parte de ella. En el estudio hay blanco, rojo, rosado, verde y celeste. Un perfume rojo sobre rojo o una crema sobre rosado arman una imagen de marca reconocible."),
+   ("pair", "g0a7646", "mg-6651", "Fondos rosados: el color como parte de la identidad."),
+  ]),
+  dict(id="precio", h="Lo que cuesta", blocks=[
+   ("prices",),
+   ("p", "El producto en estudio entra en los paquetes. Con modelo y maquillaje se cotiza a medida. Más en " + a("/fotografia-de-perfumes-y-cosmeticos/", "fotografía de perfumes y cosméticos") + " y " + a("/fotografia-de-belleza/", "fotografía de belleza") + "."),
+   ("quote", "Light, built for brands.", "Sebas Bregni Photography"),
+  ]),
+ ],
+ faq=[
+  ("¿Cómo se fotografía un perfume?", "Se dibujan los bordes del vidrio con luz y se ilumina el líquido, muchas veces desde atrás, para que brille. El metal de la tapa se controla como en joyería."),
+  ("¿Qué fotos necesita una marca de cosméticos?", "El empaque cerrado, abierto, la textura del producto, el color en piel si es maquillaje y el producto en uso en modelo."),
+  ("¿Cuánto cuesta fotografiar productos de belleza?", "En estudio, Q900 + IVA por 5 fotos, Q1,200 + IVA por 10 y Q1,500 + IVA por 15. Con modelo y maquillaje se cotiza a medida."),
+ ],
+ related=["/fotografia-de-perfumes-y-cosmeticos/", "/fotografia-de-belleza/", "/articulos/fondo-blanco-packshot-o-lifestyle/"],
+ cats=[MODA, PROD],
+ end=("Que se vea lo que no se puede oler.", "Cuéntame qué productos tienes y te propongo cómo fotografiarlos."),
+),
+
+# 63 --------------------------------------------------------------------------
+dict(path="/articulos/fotografia-automotriz-en-movimiento/", kind="article", date=D,
+ rooms=["motion"],
+ kicker="Artículo · Automotriz", about=["Fotografía automotriz", "Fotografía de motos"],
+ h1="Fotografía automotriz: autos y motos en movimiento",
+ title="Fotografía automotriz: autos y motos en movimiento",
+ desc="Cómo se fotografía un vehículo en movimiento y en estudio: barrido, rolling shot, reflejos de carrocería, detalles y video, con motos en estudio.",
+ lead="Un vehículo se vende por cómo se ve quieto y por cómo se siente en marcha. Te explico las dos maneras de fotografiarlo, con lo que he hecho en estudio con motos.",
+ hero="triumph-34", card="stark-side", hero_btn="Cotizar fotos de vehículos",
+ aside="Motos y vehículos en estudio o en locación, a medida.",
+ sections=[
+  dict(id="dos-caminos", h="Quieto o en marcha", toc="Dos caminos", blocks=[
+   ("p", "Hay dos grandes maneras de fotografiar un vehículo. <strong>En estudio</strong>, quieto, donde la luz dibuja cada línea de la carrocería como si fuera una escultura. <strong>En movimiento</strong>, en carretera, donde el fondo corre y el vehículo transmite velocidad. Una campaña completa suele tener las dos."),
+   ("pair", "triumph-34", "triumph-front", "Una moto en estudio, en tres cuartos y de frente."),
+  ]),
+  dict(id="estudio", h="En estudio: la carrocería como escultura", toc="En estudio", blocks=[
+   ("p", "Una carrocería pintada o un tanque cromado reflejan todo, igual que una joya pero cien veces más grande. Por eso la luz de vehículos usa fuentes enormes, que al reflejarse forman líneas largas y limpias que siguen las curvas. Las zonas que deben quedar oscuras se cuidan tanto como las brillantes."),
+   ("img", "stark-side", "Una moto eléctrica de perfil sobre negro: la forma, dibujada con luz."),
+   ("quote", "Un vehículo en estudio es una joya de doscientos kilos."),
+  ]),
+  dict(id="movimiento", h="En movimiento: barrido y rolling shot", toc="En movimiento", blocks=[
+   ("steps", [("Barrido", "Desde un punto fijo, la cámara sigue al vehículo con una velocidad de obturación lenta. El vehículo queda nítido y el fondo se convierte en líneas."),
+              ("Rolling shot", "Desde otro vehículo que va a la par, a la misma velocidad. Las ruedas giran, el fondo corre y la foto se siente en carretera."),
+              ("Detalle en marcha", "La rueda girando, el escape, el piloto. Fragmentos que cuentan velocidad.")]),
+   ("p", "Las fotos en movimiento se hacen en carreteras o pistas con permisos, con conductor y con todas las medidas de seguridad. Se planifican por la luz: temprano en la mañana o al final de la tarde."),
+   ("cta", "¿Lanzas un modelo nuevo?", "Cuéntame qué vehículo es y si lo necesitas en estudio, en ruta o ambos. Te propongo la producción.", "Hablar de mi lanzamiento"),
+  ]),
+  dict(id="detalles", h="Los detalles venden la ingeniería", toc="Los detalles", blocks=[
+   ("p", "El que compra una moto o un auto quiere ver de qué está hecho: el motor, la suspensión, los mandos, las costuras del asiento. Esas fotos de detalle son las que más se comparten entre aficionados."),
+   ("pair", "mg-2348", "mg-2270", "El motor y la horquilla de una moto eléctrica, en detalle."),
+  ]),
+  dict(id="video", h="Y en video", toc="Video", blocks=[
+   ("p", "Un vehículo pide video: el sonido del motor, la luz recorriendo la carrocería, la salida. Si las fotos y el video se planifican juntos, se aprovecha la misma producción."),
+   ("video", "film-triumph", "Video de la Triumph Speed Twin 1200, de la sala Films."),
+   ("p", "Más en " + a("/fotografia-automotriz/", "fotografía automotriz") + ", " + a("/fotografia-de-motos/", "fotografía de motos") + " y " + VIDEO + ". Las producciones de vehículos se cotizan a medida."),
+  ]),
+ ],
+ faq=[
+  ("¿Cómo se fotografía un auto en movimiento?", "Con barrido desde un punto fijo o con rolling shot desde otro vehículo a la par, usando una velocidad de obturación lenta para que el fondo corra y el vehículo quede nítido."),
+  ("¿Qué es un rolling shot?", "Una foto de un vehículo en marcha tomada desde otro vehículo que va a la misma velocidad. Las ruedas y el fondo transmiten movimiento."),
+  ("¿Se pueden fotografiar motos en estudio?", "Sí. En estudio la luz dibuja cada línea y se controlan los reflejos del tanque y el cromo."),
+  ("¿Cuánto cuesta una sesión de fotografía automotriz?", "Se cotiza a medida según el vehículo, si es en estudio o en ruta, y si lleva video."),
+ ],
+ related=["/fotografia-automotriz/", "/articulos/como-hacer-un-video-comercial-de-producto/", "/fotografia-publicitaria/"],
+ cats=[MOTO, VID],
+ end=("Tu vehículo, quieto y en marcha.", "Cuéntame qué quieres mostrar y te propongo la producción."),
+),
+
+# 64 --------------------------------------------------------------------------
+dict(path="/articulos/formatos-de-video-para-redes-sociales/", kind="article", date=D,
+ rooms=["moving-image"],
+ kicker="Artículo · Video", about=["Video para redes sociales", "Formatos de video"],
+ h1="Formatos de video para redes sociales",
+ title="Formatos de video para redes sociales: guía rápida",
+ desc="Qué formato de video usar en cada red: vertical 9:16, 4:5, cuadrado 1:1 y horizontal 16:9. Cómo grabar una vez y exportar para todas las plataformas.",
+ lead="El mismo video puede verse enorme en una red y diminuto en otra, solo por el formato. Esta es la guía corta para grabar una vez y que funcione en todas partes.",
+ hero="stark-front", card="triumph-front", hero_btn="Cotizar video para redes",
+ aside="Video para redes, cotizado a medida.",
+ sections=[
+  dict(id="los-formatos", h="Los cuatro formatos", toc="Los formatos", blocks=[
+   ("facts", [("9:16", "vertical: reels, historias, TikTok, shorts"), ("4:5", "vertical corto: feed de Instagram y Facebook"), ("1:1", "cuadrado: feed y algunos anuncios"), ("16:9", "horizontal: YouTube, web, pantallas")]),
+   ("p", "En el celular, el vertical ocupa toda la pantalla y por eso domina en redes. El horizontal sigue siendo el de la web, YouTube y las presentaciones. Los formatos intermedios (4:5 y cuadrado) se usan en el feed y en anuncios."),
+  ]),
+  dict(id="grabar-una-vez", h="Grabar una vez, exportar varias", toc="Grabar una vez", blocks=[
+   ("p", "La clave es pensar en los recortes antes de grabar. Si se graba en horizontal dejando aire alrededor del producto, de ahí se puede sacar un vertical sin cortar lo importante. O al revés: se planifica cada toma con su versión vertical en mente."),
+   ("steps", [("Define los formatos", "Antes de cotizar: ¿vertical, horizontal o los dos?"),
+              ("Encuadra con margen", "El producto al centro, con espacio para recortar."),
+              ("Zona segura", "En vertical, los textos y botones de la app tapan arriba y abajo. Lo importante va al centro."),
+              ("Exporta cada versión", "Con su propio corte y ritmo, no solo recortada.")]),
+   ("quote", "Un buen video vertical no es un horizontal recortado. Se piensa vertical desde la toma."),
+  ]),
+  dict(id="duracion", h="La duración", toc="La duración", blocks=[
+   ("p", "Las plataformas cambian sus límites con frecuencia, así que más útil que una cifra es una regla: los primeros segundos deciden si alguien se queda. Arranca con la toma más fuerte, no con el logo. Y ten versiones cortas para anuncios y una más completa para la web o YouTube."),
+   ("pair", "mg-2366", "stark-front", "Un detalle para abrir y el plano completo para cerrar."),
+   ("cta", "¿Necesitas video para tus redes?", "Dime en qué plataformas publicas y cuántas piezas al mes. Te propongo cómo grabarlas.", "Cotizar mi video"),
+  ]),
+  dict(id="sonido", h="Sonido y subtítulos", toc="Sonido", blocks=[
+   ("p", "Mucha gente ve videos sin sonido. Si hay alguien hablando, los subtítulos no son opcionales. Si es un video de producto, la imagen tiene que contarlo todo sola, y el sonido es un premio para quien lo activa: el clic de un reloj, un motor, una lata que se abre."),
+   ("video", "film-handbags-1", "Video de carteras: la historia se entiende sin sonido."),
+  ]),
+  dict(id="siguiente", h="Siguiente paso", toc="Siguiente paso", blocks=[
+   ("p", "Cómo se arma un video de producto, en " + a("/articulos/como-hacer-un-video-comercial-de-producto/", "cómo hacer un video comercial de un producto") + ". Lo que cuesta, en " + a("/articulos/cuanto-cuesta-un-video-publicitario/", "cuánto cuesta un video publicitario") + ". Y el servicio, en " + a("/video-para-redes-sociales/", "video para redes sociales") + "."),
+   ("quote", "Light, built for brands.", "Sebas Bregni Photography"),
+  ]),
+ ],
+ faq=[
+  ("¿Qué formato de video es mejor para Instagram?", "Vertical 9:16 para reels e historias, y 4:5 para el feed."),
+  ("¿Qué formato de video usa TikTok?", "Vertical 9:16, a pantalla completa."),
+  ("¿Puedo usar el mismo video en todas las redes?", "Sí, si se graba pensando en los recortes: el producto al centro y con margen. Lo ideal es exportar cada versión con su propio corte."),
+  ("¿Qué es la zona segura en un video vertical?", "El área central que no tapan los textos, botones y nombre de usuario de la app. Lo importante debe ir ahí."),
+ ],
+ related=["/video-para-redes-sociales/", "/articulos/como-hacer-un-video-comercial-de-producto/", "/articulos/cuanto-cuesta-un-video-publicitario/"],
+ cats=[VID],
+ end=("Un rodaje, todos los formatos.", "Cuéntame dónde publicas y te digo cómo grabarlo."),
+),
+
+# 66 --------------------------------------------------------------------------
+dict(path="/articulos/fondos-para-fotografia-de-producto/", kind="article", date=D,
+ rooms=["objects"],
+ kicker="Artículo · Técnica", about=["Fotografía de producto", "Fondos fotográficos"],
+ h1="Fondos para fotografía de producto",
+ title="Fondos para fotografía de producto: cuál elegir | Sebas Bregni",
+ desc="Qué fondo usar para fotos de producto: blanco, negro, de color, texturas y superficies. Para qué sirve cada uno y cómo elegir el de tu marca.",
+ lead="El fondo es lo que más ocupa en una foto de producto, y aun así se elige al final. Esta guía te ayuda a escogerlo con intención: blanco, negro, color o textura.",
+ hero="mg-1991", card="mg-1864", hero_btn="Elegir mi fondo",
+ aside="Cinco fondos en estudio, sin costo extra por cambiar.",
+ sections=[
+  dict(id="blanco", h="Blanco: el estándar", toc="Blanco", blocks=[
+   ("p", "Es el de las tiendas en línea y los marketplaces. No distrae, hace que todos los productos se vean como una familia y se integra con cualquier página. Bien hecho, el blanco es blanco de verdad, sin grises ni sombras sucias."),
+   ("img", "g0a3428", "Fondo blanco: el producto solo, sin distracciones."),
+  ]),
+  dict(id="negro", h="Negro: drama y lujo", toc="Negro", blocks=[
+   ("p", "El negro hace que la luz sea la protagonista. Es el fondo de la joyería, los relojes, el metal y los perfumes: los bordes brillan, el resto desaparece. Pide más control, porque cualquier reflejo de más se nota."),
+   ("pair", "citizen-1", "g0a3455", "Fondo negro: el metal y las gotas se dibujan con luz."),
+  ]),
+  dict(id="color", h="Color: identidad de marca", toc="Color", blocks=[
+   ("p", "Un fondo de color hace que tus fotos se reconozcan antes de leer tu nombre. Funciona mejor cuando dialoga con el producto: tono sobre tono para algo elegante, contraste para algo que salte en el feed."),
+   ("pair", "mg-1864", "mg-1965", "Azul y verde: el mismo tipo de producto, dos identidades."),
+   ("p", "En mi estudio hay cinco fondos: <strong>blanco, rojo, rosado, verde y celeste</strong>. Cambiar entre ellos durante la sesión no tiene costo."),
+   ("cta", "¿Qué color va con tu marca?", "Mándame tu logo o tu paleta y te digo cuál de los cinco fondos le queda mejor a tu producto.", "Elegir mi fondo"),
+  ]),
+  dict(id="superficies", h="Superficies y texturas", toc="Superficies", blocks=[
+   ("p", "Madera, mármol, lino, piedra, papel. Las superficies cuentan dónde vive el producto y le dan calidez. Son el lenguaje del bodegón y de la comida. La regla: que la textura acompañe, que no compita."),
+   ("pair", "mg-6168", "mg-6033", "Madera bajo un florero y tabla bajo los tacos."),
+   ("quote", "El fondo es lo que más ocupa en la foto. Elígelo primero, no al final."),
+  ]),
+  dict(id="elegir", h="Cómo elegir", toc="Cómo elegir", blocks=[
+   ("steps", [("¿Dónde se va a usar?", "Tienda y marketplace: blanco. Redes y campaña: color o textura."),
+              ("¿De qué está hecho el producto?", "Metal y vidrio lucen en negro. Lo colorido, en blanco o en un color que contraste."),
+              ("¿Cuál es tu paleta?", "Un fondo que repita el color de tu marca hace la serie reconocible."),
+              ("¿Vas a tener muchas fotos?", "Elige uno o dos fondos y mantenlos. La consistencia vale más que la variedad.")]),
+   ("p", "Más sobre el fondo blanco en " + a("/fotografia-de-producto/fondo-blanco/", "fotografía de producto en fondo blanco") + " y sobre tipos de foto en " + a("/articulos/fondo-blanco-packshot-o-lifestyle/", "fondo blanco, packshot o lifestyle") + "."),
+  ]),
+ ],
+ faq=[
+  ("¿Qué fondo es mejor para fotos de producto?", "Blanco para tiendas en línea y marketplaces; negro para joyería, relojes y metal; color para campañas y redes; texturas para bodegón y comida."),
+  ("¿Qué fondos tiene tu estudio?", "Cinco: blanco, rojo, rosado, verde y celeste. Cambiar entre ellos no tiene costo extra."),
+  ("¿Fondo blanco o de color para Instagram?", "Para Instagram suele funcionar mejor un color propio de la marca, que haga las fotos reconocibles en el feed."),
+ ],
+ related=["/articulos/fondo-blanco-packshot-o-lifestyle/", "/fotografia-de-producto/fondo-blanco/", "/articulos/fotos-de-producto-con-celular/"],
+ cats=[PROD, JOY],
+ end=("Cinco fondos, tu producto.", "Cuéntame qué vendes y te recomiendo el fondo."),
+),
+
 ]
 
 
-# Enlaces a artículos que todavía no existen: se dejan como texto hasta que se publiquen,
+# Enlaces a páginas que todavía no existen (artículos o servicios): se dejan como texto hasta que se publiquen,
 # así nunca hay un 404. Cuando el artículo se agrega a ARTICLES, el enlace aparece solo.
 def _unlink_missing():
     import re
@@ -1139,8 +1381,11 @@ def _unlink_missing():
         except (ImportError, AttributeError):
             pass
     known = {g["path"] for g in GUIDES + others + ARTICLES}
-    pat = re.compile(r'<a href="(/articulos/[^"#]+)">(.*?)</a>')
-    fix = lambda s: pat.sub(lambda m: m.group(0) if m.group(1) in known else m.group(2), s)
+    import os
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ok = lambda p: p in known or os.path.exists(os.path.join(root, p.strip("/"), "index.html")) and not p.startswith("/articulos/")
+    pat = re.compile(r'<a href="(/[^"#]+/)">(.*?)</a>')
+    fix = lambda s: pat.sub(lambda m: m.group(0) if ok(m.group(1)) else m.group(2), s)
 
     def walk(x):
         if isinstance(x, str):
