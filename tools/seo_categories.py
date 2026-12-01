@@ -40,7 +40,7 @@ CATX = {
   dict(id="precios", h="Precios de fotografía de producto", toc="Precios", blocks=[
    ("p", "La sesión de producto en estudio tiene precio cerrado. Eliges cuántas fotos finales necesitas:"),
    ("prices",),
-   ("p", "Anticipo del 50% para reservar, dos rondas de cambios incluidas (desde la tercera, Q150 por ronda) y entrega en JPG de alta resolución por Google Drive, sin RAW. El detalle completo está en <a href=\"/fotografia-de-producto/precios/\">precios de fotografía de producto</a>."),
+   ("p", "Anticipo del 50% para reservar, dos rondas de cambios incluidas (desde la tercera, Q150 por ronda) y entrega en JPG de alta resolución por Google Drive, sin RAW. El detalle completo está en <a href=\"/fotografia-de-producto/precios/\">precios de fotografía de producto</a>, y de qué depende el precio en <a href=\"/articulos/cuanto-cuesta-la-fotografia-de-producto/\">cuánto cuesta la fotografía de producto</a>."),
    ("quote", "Pagas por fotos terminadas, no por horas en el estudio."),
   ]),
   dict(id="sesion", h="Cómo es una sesión", toc="La sesión, paso a paso", blocks=[
@@ -60,7 +60,7 @@ CATX = {
   ("¿Entregan los archivos RAW?", "No. Se entregan JPG de alta resolución con el color trabajado."),
   ("¿Cuántas rondas de cambios incluye?", "Dos. Desde la tercera, cada ronda cuesta Q150."),
  ],
- related=["/fotografia-de-producto/fondo-blanco/", "/fotografia-de-producto/precios/", "/fotografia-para-ecommerce/",
+ related=["/fotografia-de-producto/fondo-blanco/", "/articulos/cuanto-cuesta-la-fotografia-de-producto/", "/fotografia-de-producto/precios/", "/articulos/fotos-para-tienda-en-linea/", "/fotografia-para-ecommerce/",
           "/articulos/que-es-la-fotografia-de-producto/", "/articulos/como-elegir-fotografo-de-producto/"],
  end=("Tus productos, con la luz que merecen.", "Elige 5, 10 o 15 fotos. Te confirmo fecha y fondo en un mensaje."),
 ),
@@ -136,11 +136,11 @@ CATX = {
   dict(id="restaurantes", h="Fotos para restaurantes y menús", toc="Restaurantes", blocks=[
    ("p", "Para un restaurante la sesión se hace en su cocina y con su luz, o con la que llevo. En el proyecto <strong>Horno de leña</strong> fotografié pizzas cenitales y el amasado, para que el cliente vea que la masa se hace ahí. En <strong>De noche</strong>, ceviche y tacos en la barra del restaurante."),
    ("pair", "g0a7916", "g0a7955", "Pizza margarita cenital y masa estirada a mano."),
-   ("p", "Todo el detalle para restaurantes (cuántas fotos pide un menú, cómo se organiza el día de sesión) está en <a href=\"/fotografia-para-restaurantes/\">fotografía para restaurantes</a>."),
+   ("p", "Todo el detalle para restaurantes está en <a href=\"/fotografia-para-restaurantes/\">fotografía para restaurantes</a>, y cuánto cuestan y cómo se hacen las fotos del menú, en <a href=\"/articulos/fotos-para-menu-de-restaurante/\">fotos para el menú de tu restaurante</a>."),
    ("cta", "¿Tu menú necesita fotos nuevas?", "Dime cuántos platos son y dónde vas a usar las fotos. Te armo la cotización.", "Cotizar mi menú"),
   ]),
   dict(id="hoteles", h="Hoteles, terrazas y experiencias", toc="Hoteles", blocks=[
-   ("p", "En un hotel la comida es parte de la experiencia que se vende: el desayuno en la terraza, el almuerzo junto a la piscina, la cena con vista. La foto tiene que mostrar el plato y también el lugar donde se come."),
+   ("p", "En un hotel la comida es parte de la experiencia que se vende: el desayuno en la terraza, el almuerzo junto a la piscina, la cena con vista. La foto tiene que mostrar el plato y también el lugar donde se come. Qué otras fotos necesita un hotel, lo explico en <a href=\"/articulos/fotografia-hotelera/\">fotografía hotelera</a>."),
    ("img", "mg-1584", "Plato de pollo con verduras y vino blanco junto a la piscina."),
    ("quote", "En un hotel no se vende el plato. Se vende dónde te lo comes."),
   ]),
@@ -161,7 +161,7 @@ CATX = {
   ("¿Incluyen food styling?", "Se habla al cotizar. Si el plato necesita estilismo especial, lo incluimos en la propuesta."),
   ("¿También hacen video de comida?", "Sí, reels y video corto para redes, junto a la sesión de fotos o aparte. Mira <a href=\"/video-comercial/\">video comercial</a>."),
  ],
- related=["/fotografia-para-restaurantes/", "/fotografia-de-hoteles/", "/articulos/fotos-para-el-menu-de-tu-restaurante/",
+ related=["/fotografia-para-restaurantes/", "/fotografia-de-hoteles/", "/articulos/fotografia-hotelera/", "/articulos/fotos-para-menu-de-restaurante/",
           "/fotografia-de-bebidas/", "/precios/", "/fotografia-publicitaria/"],
  end=("Que tu comida se vea como sabe.", "Cuéntame qué platos son y para cuándo. Te respondo con una cotización clara."),
 ),
@@ -245,7 +245,7 @@ CATX = {
    ("quote", "Misma luz, misma campaña: la foto y el video tienen que parecer hermanos."),
   ]),
   dict(id="precio", h="Cuánto cuesta un video comercial", toc="Precio", blocks=[
-   ("p", "El video se cotiza a medida. El precio depende de cuatro cosas:"),
+   ("p", "El video se cotiza a medida. El precio depende de cuatro cosas (más detalle en <a href=\"/articulos/cuanto-cuesta-un-video-publicitario/\">cuánto cuesta un video publicitario</a>):"),
    ("steps", [("Cuántos videos y de qué duración", "No es lo mismo un reel de 15 segundos que un film de un minuto y medio."),
               ("Formatos", "Vertical, horizontal o los dos."),
               ("Producción", "En estudio o en locación, con o sin modelo."),
