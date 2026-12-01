@@ -44,7 +44,7 @@ CATX = {
    ("quote", "Pagas por fotos terminadas, no por horas en el estudio."),
   ]),
   dict(id="sesion", h="Cómo es una sesión", toc="La sesión, paso a paso", blocks=[
-   ("p", "La versión larga, con lo que tienes que traer y cuánto dura, está en <a href=\"/articulos/sesion-de-producto-en-estudio-paso-a-paso/\">sesión de producto en estudio, paso a paso</a>."),
+   ("p", "La versión larga, con cada paso explicado, está en <a href=\"/articulos/sesion-de-producto-en-estudio-paso-a-paso/\">sesión de producto en estudio, paso a paso</a>."),
    ("steps", [("Me cuentas qué necesitas", "Producto, número de fotos, dónde las vas a usar y para cuándo. Por el <a href=\"/#contact\">formulario</a> o por " + IG + "."),
               ("Cotización y fecha", "Te confirmo paquete, fondos y fecha. Con el 50% de anticipo la fecha queda apartada."),
               ("Sesión en estudio", "Traes tus productos limpios y listos. Armo la luz para cada uno."),
