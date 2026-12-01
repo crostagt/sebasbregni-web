@@ -525,3 +525,54 @@ def guide_cards(GUIDES, IMGS, ALT):
                      f'{"Leer el artículo" if g["kind"] == "article" else "Ver la página"}</span></a></li>')
         items.append({"@type": "ListItem", "position": k, "url": BASE + g["path"], "name": g["h1"]})
     return "".join(cards), items
+
+
+# --- Category pages (seo_build.page) -------------------------------------------------------
+# The 9 portfolio categories keep their gallery on top and get the same long-form body as the
+# guides below it: reading index with progress, sections, quotes, CTAs and FAQ.
+CAT_CSS = """
+.hero.cat{padding:20px 0 48px}
+.hero.cat .hero-cta{flex-wrap:wrap}
+.gal h2{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3vw,36px);margin:64px 0 22px}
+.gal h2:first-child{margin-top:8px}
+.grid{columns:3 300px;column-gap:16px}
+.grid figure{break-inside:avoid;margin:0 0 16px}
+.grid img,.grid video{display:block;width:100%;height:auto;background:var(--surf)}
+.grid figcaption{font-size:13px;color:var(--mute);padding:8px 0 4px}
+.guide-start{margin-top:88px;padding-top:36px;border-top:1px solid var(--line)}
+.guide-start .kicker{display:block}
+.guide-start h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,58px);line-height:1;margin-top:14px;max-width:20ch}
+.more ul.cats{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
+.more ul.cats a{text-decoration:none;color:var(--mute)}.more ul.cats a:hover{color:var(--ink)}
+"""
+
+
+def render_long(X, IMGS, ALT, gidx, is_art=False):
+    """Index + article for a category page. Returns (html, faq_ld or None)."""
+    secs = list(X["sections"])
+    if X.get("faq"):
+        secs.append({"id": "preguntas", "h": "Preguntas frecuentes", "faq": True, "blocks": []})
+    toc = "".join(f'<li><a href="#{s["id"]}"><span class="n">{k:02d}</span><span class="t">{esc(s.get("toc", strip(s["h"])))}</span></a></li>'
+                  for k, s in enumerate(secs, 1))
+    body = []
+    for k, s in enumerate(secs, 1):
+        inner = "".join(_block(b, IMGS, ALT, X, gidx) for b in s["blocks"])
+        if s.get("faq"):
+            inner = '<div class="faq">' + "".join(
+                f"<details><summary>{esc(q)}</summary><p>{a}</p></details>" for q, a in X["faq"]) + "</div>"
+        body.append(f'<section id="{s["id"]}" aria-labelledby="h-{s["id"]}"><h2 id="h-{s["id"]}"><span class="n">{k:02d}</span>{s["h"]}</h2>{inner}</section>')
+    first = esc(strip(secs[0]["h"]))
+    out = (f'<div class="layout"><aside class="toc" aria-label="Índice de la guía">'
+           f'<button class="toc-bar" type="button" aria-expanded="false" aria-controls="toc-list" data-first="{first}"><span class="lbl">Índice</span>'
+           f'<span class="cur">{first}</span><span class="pct" aria-hidden="true">0%</span><span class="chev" aria-hidden="true"></span><span class="toc-line" aria-hidden="true"></span></button>'
+           f'<ol class="toc-list" id="toc-list">{toc}</ol>'
+           f'<div class="toc-aside-cta">{esc(X.get("aside", "Fotografía de producto en estudio desde Q900 + IVA."))}<br><a href="/#contact" data-cta="aside">Cotizar</a></div>'
+           f'</aside><article>{"".join(body)}</article></div>')
+    faq = None
+    if X.get("faq"):
+        faq = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in X["faq"]]
+    return out, faq
+
+
+def words_of(X):
+    return _words(dict(X, lead=X.get("lead", "")))

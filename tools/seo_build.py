@@ -20,26 +20,26 @@ global.window={};require(process.argv[1]);console.log(JSON.stringify(window.IMAG
 CAT = {
  "objects": dict(slug="fotografia-de-producto", h1="Fotografía de producto",
    title="Fotografía de producto en Guatemala | Sebas Bregni Photography",
-   desc="Fotografía de producto y bodegón en estudio en Guatemala: luz, reflejo, textura y color para marcas, catálogos y redes sociales. Sebas Bregni Photography.",
-   intro="Fotografía de producto y bodegón en estudio, en Guatemala. Luz, reflejo, textura y color para marcas, catálogos, e-commerce y redes sociales."),
+   desc="Fotografía de producto en estudio en Guatemala: fondo blanco o de color, bodegón y fotos para e-commerce. Paquetes desde Q900 + IVA. Sebas Bregni.",
+   intro="Fotografía de producto y bodegón en estudio, en Guatemala. Luz, reflejo, textura y color para marcas, catálogos, e-commerce y redes sociales. Paquetes desde Q900 + IVA."),
  "jewelry": dict(slug="fotografia-de-joyeria-y-relojes", h1="Fotografía de joyería y relojes",
    title="Fotografía de joyería y relojes en Guatemala | Sebas Bregni Photography",
-   desc="Fotografía de joyería y relojes en Guatemala: macro, detalle y campañas para joyerías y marcas de relojes. Sebas Bregni Photography.",
+   desc="Fotógrafo de joyería y relojes en Guatemala: macro, detalle y campañas en estudio para joyerías y marcas de relojes. Sebas Bregni Photography.",
    intro="Joyería y relojes, de cerca. Macro, detalle y campañas en estudio en Guatemala para joyerías y marcas de relojes."),
  "food": dict(slug="fotografia-de-comida", h1="Fotografía de comida y gastronomía",
-   title="Fotografía de comida para restaurantes y hoteles en Guatemala | Sebas Bregni",
-   desc="Fotografía gastronómica para restaurantes y hoteles en Guatemala, del huerto a la mesa: platos, bebidas, chefs y ambiente. Sebas Bregni Photography.",
+   title="Fotografía de comida y gastronómica en Guatemala | Sebas Bregni",
+   desc="Fotógrafo de comida en Guatemala: fotografía gastronómica para restaurantes, hoteles y menús, del huerto a la mesa. Platos, bebidas y ambiente.",
    intro="Fotografía de comida para restaurantes y hoteles en Guatemala, del huerto a la mesa: platos, bebidas, cocineros y ambiente."),
  "motion": dict(slug="fotografia-de-motos", h1="Fotografía de motos y automotriz",
    title="Fotografía de motos y automotriz en Guatemala | Sebas Bregni Photography",
    desc="Fotografía automotriz y de motocicletas en estudio en Guatemala: máquinas iluminadas como escultura. Fotos y video. Sebas Bregni Photography.",
    intro="Fotografía automotriz en estudio en Guatemala. Motocicletas iluminadas como escultura, en foto y video."),
  "people": dict(slug="fotografia-de-moda", h1="Fotografía de moda, belleza y retrato",
-   title="Fotografía de moda, belleza y retrato en Guatemala | Sebas Bregni Photography",
-   desc="Fotografía de moda, belleza, accesorios y retrato con modelos en estudio en Guatemala, para marcas, catálogos y editoriales. Sebas Bregni Photography.",
+   title="Fotógrafo de moda en Guatemala: moda, belleza y retrato | Sebas Bregni",
+   desc="Fotógrafo de moda en Guatemala: fotografía de moda, belleza, accesorios y retrato con modelos en estudio, para marcas, catálogos y editoriales.",
    intro="Moda, belleza, accesorios y retrato con modelos en estudio en Guatemala, para marcas, catálogos y editoriales."),
  "animals": dict(slug="fotografia-de-mascotas", h1="Fotografía de mascotas",
-   title="Fotografía de mascotas en estudio en Guatemala | Sebas Bregni Photography",
+   title="Fotografía de mascotas en Guatemala | Sebas Bregni Photography",
    desc="Fotografía de perros y gatos en estudio en Guatemala: paciencia, luz y expresiones reales. Sesiones de mascotas y marcas pet. Sebas Bregni Photography.",
    intro="Perros y gatos en estudio, en Guatemala. Paciencia, luz y expresiones reales, para familias y marcas de mascotas."),
  "nature": dict(slug="fotografia-de-naturaleza", h1="Fotografía de naturaleza",
@@ -47,13 +47,13 @@ CAT = {
    desc="Fotografía de naturaleza y macro en Guatemala: serpientes, insectos y arañas, de cerca y con su propia luz. Sebas Bregni Photography.",
    intro="Fotografía de naturaleza y macro en Guatemala: serpientes, insectos y arañas, de cerca y con su propia luz."),
  "weddings": dict(slug="fotografia-de-bodas", h1="Fotografía de bodas",
-   title="Fotografía de bodas en Guatemala | Sebas Bregni Photography",
+   title="Fotógrafo de bodas en Guatemala | Sebas Bregni Photography",
    desc="Fotografía de bodas en Guatemala, del vestido al primer baile: preparativos, ceremonia, detalles y fiesta. Sebas Bregni Photography.",
    intro="Fotografía de bodas en Guatemala, del vestido al primer baile: preparativos, ceremonia, detalles y fiesta."),
  "moving-image": dict(slug="video-comercial", h1="Video comercial y reels",
-   title="Video comercial y reels para marcas en Guatemala | Sebas Bregni Photography",
-   desc="Producción de video comercial y reels para marcas en Guatemala: producto, moda, relojes y motos. Sebas Bregni Photography.",
-   intro="Video comercial y reels para marcas en Guatemala: producto, moda, relojes y motos."),
+   title="Video comercial en Guatemala: reels y films para marcas | Sebas Bregni",
+   desc="Producción de video comercial y reels para marcas en Guatemala: producto, moda, relojes, motos y comida, en vertical y horizontal. Sebas Bregni.",
+   intro="Video comercial y reels para marcas en Guatemala: producto, moda, relojes y motos, en vertical para redes y en horizontal para la web."),
 }
 
 # Spanish alt text, written after looking at every photograph
@@ -226,8 +226,8 @@ footer{padding:32px 0 48px;font-size:12px;letter-spacing:.12em;text-transform:up
 """
 
 def page(r):
-    c = CAT[r["id"]]; url = f"{BASE}/{c['slug']}/"
-    parts, images = [], []
+    c = CAT[r["id"]]; X = CATX.get(r["id"], {}); url = f"{BASE}/{c['slug']}/"
+    parts, images, videos = [], [], []
     for p in r["projects"]:
         if p.get("title"): parts.append(f'<h2>{esc(PT.get(p["title"], p["title"]))}</h2>')
         parts.append('<div class="grid">')
@@ -237,6 +237,7 @@ def page(r):
                 parts.append(f'<figure><video controls preload="none" playsinline poster="/videos/{v}-poster.jpg" '
                              f'aria-label="{esc(a)}"><source src="/videos/{v}-720.mp4" type="video/mp4"></video>'
                              f'<figcaption>{esc(a)}</figcaption></figure>')
+                videos.append((v, a, w.get("title") or a))
                 continue
             i = w["img"]; m = IMGS[i]; a = alt_for(w)
             h = round(m["h"] * 1600 / m["w"]) if m["w"] > 1600 else m["h"]
@@ -248,23 +249,56 @@ def page(r):
         parts.append('</div>')
     others = "".join(f'<li><a href="/{CAT[o["id"]]["slug"]}/">{esc(CAT[o["id"]]["h1"])}</a></li>'
                      for o in ROOMS if o["id"] != r["id"])
+    gidx = {g["path"]: g for g in GUIDES}
     reads = [g for g in GUIDES if r["id"] in g.get("rooms", [])]
-    reads_html = ("<h2 style=\"margin-top:48px\">Para leer</h2><ul>" + "".join(
+    reads_html = ("<h2 style=\"margin-top:48px\">Para leer</h2><ul class=\"cats\">" + "".join(
         f'<li><a href="{g["path"]}">{esc(g["h1"])}</a></li>' for g in reads) + "</ul>") if reads else ""
     first = images[0][0] if images else "/videos/film-environment-poster.jpg"
-    ld = {"@context": "https://schema.org", "@graph": [
+    long_html, faq = render_long(X, IMGS, ALT, gidx) if X.get("sections") else ("", None)
+    related = [p for p in X.get("related", []) if p in gidx][:3]
+    related_html = "".join(_gcard(gidx[p], IMGS, ALT, "300px") for p in related)
+    words = len((c["intro"] + " " + " ".join(a for _, a in images)).split()) + (words_of(X) if X.get("sections") else 0)
+    mins = max(3, round(words / 210))
+    upd = X.get("updated", TODAY)
+    image_ld = [{"@type": "ImageObject", "contentUrl": BASE + u, "description": a,
+                 "creator": {"@id": BASE + "/#sebastian"}, "creditText": "Sebas Bregni Photography",
+                 "copyrightNotice": "© Sebas Bregni Photography"} for u, a in images]
+    video_ld = [{"@type": "VideoObject", "@id": f"{url}#{v}", "name": a, "alternateName": t, "description": a,
+                 "thumbnailUrl": f"{BASE}/videos/{v}-poster.jpg", "contentUrl": f"{BASE}/videos/{v}-720.mp4",
+                 "uploadDate": VIDEO_DATE, "duration": f"PT{int(round(VIDS[v]['duration']))}S",
+                 "width": VIDS[v]["w"], "height": VIDS[v]["h"],
+                 "creator": {"@id": BASE + "/#sebastian"}, "publisher": {"@id": BASE + "/#studio"}}
+                for v, a, t in videos if v in VIDS]
+    graph = [
+        {"@type": "Service", "@id": url + "#service", "name": c["h1"], "serviceType": X.get("serviceType", c["h1"]),
+         "description": c["desc"], "url": url, "provider": {"@id": BASE + "/#studio"},
+         "areaServed": {"@type": "Country", "name": "Guatemala"}, "image": [BASE + u for u, _ in images[:12]] or [BASE + first]},
         {"@type": "CollectionPage", "@id": url, "url": url, "name": c["title"], "description": c["desc"],
-         "inLanguage": "es", "isPartOf": {"@id": BASE + "/#website"}, "about": c["h1"],
-         "primaryImageOfPage": BASE + first,
-         "hasPart": [{"@type": "ImageObject", "contentUrl": BASE + u, "description": a,
-                      "creator": {"@type": "Person", "name": "Sebastián Bregni"},
-                      "creditText": "Sebas Bregni Photography",
-                      "copyrightNotice": "© Sebas Bregni Photography"} for u, a in images]},
-        {"@type": "BreadcrumbList", "itemListElement": [
+         "inLanguage": "es", "isPartOf": {"@id": BASE + "/#website"}, "about": {"@id": url + "#service"},
+         "mainEntity": {"@id": url + "#service"}, "dateModified": upd,
+         "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": BASE + first},
+         "author": {"@id": BASE + "/#sebastian"},
+         "hasPart": image_ld + video_ld},
+        {"@type": "Person", "@id": BASE + "/#sebastian", "name": "Sebastián Bregni", "jobTitle": "Fotógrafo y filmmaker",
+         "url": BASE + "/", "sameAs": ["https://www.instagram.com/sebasbregni_photography/"]},
+    ]
+    if X.get("offers"):
+        graph[0]["offers"] = {"@type": "AggregateOffer", "priceCurrency": "GTQ", "lowPrice": PACKS[0][1],
+                              "highPrice": PACKS[-1][1], "offerCount": len(PACKS)}
+        graph[0]["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Sesión de producto en estudio", "itemListElement": [
+            {"@type": "Offer", "name": f"{n} fotos de producto en estudio", "price": q, "priceCurrency": "GTQ",
+             "priceSpecification": {"@type": "UnitPriceSpecification", "price": q, "priceCurrency": "GTQ", "valueAddedTaxIncluded": False},
+             "url": BASE + "/fotografia-de-producto/precios/"} for n, q in PACKS]}
+    if faq:
+        graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": faq})
+    graph.append({"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Sebas Bregni Photography", "item": BASE + "/"},
-            {"@type": "ListItem", "position": 2, "name": c["h1"], "item": url}]}]}
+            {"@type": "ListItem", "position": 2, "name": c["h1"], "item": url}]})
+    ld = {"@context": "https://schema.org", "@graph": graph}
+    end_t, end_p = X.get("end", ("Hablemos de tu próxima foto.", "Cuéntame qué necesitas, cuántas fotos y para cuándo. Te respondo con una cotización clara."))
+    guide_link = f'<a class="btn ghost" href="#guia">{esc(X.get("guide_btn", "Leer la guía"))}</a>' if long_html else ""
     doc = f"""<!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="no-js">
 <head>
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMLQPLCK"></script>
@@ -277,6 +311,7 @@ def page(r):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(c['title'])}</title>
 <meta name="description" content="{esc(c['desc'])}">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
@@ -284,6 +319,7 @@ def page(r):
 <meta property="og:description" content="{esc(c['desc'])}">
 <meta property="og:image" content="{BASE + first}">
 <meta property="og:locale" content="es_GT">
+<meta property="og:site_name" content="Sebas Bregni Photography">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050505">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -292,22 +328,31 @@ def page(r):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
-<style>{CSS}</style>
+<style>{GCSS}{CAT_CSS}</style>
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
 <div class="wrap">
-<header><a class="brand" href="/">Sebas Bregni</a>
+<header class="top"><a class="brand" href="/">Sebas Bregni</a>
 <nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/articulos/">Artículos</a><a href="/#contact">Cotizar</a></nav></header>
-<main>
-<section class="hero"><h1>{esc(c['h1'])}</h1><p class="lead">{esc(c['intro'])}</p>
-<a class="cta" href="/#{r['id']}">Entrar a la galería 3D</a></section>
-{''.join(parts)}
-<section class="more"><h2>Otras categorías</h2><ul>{others}</ul>{reads_html}
-<p style="margin-top:32px"><a class="cta" href="/#contact">Pedir una cotización</a></p></section>
+<nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span>/</span><a href="{url}" aria-current="page">{esc(c['h1'])}</a></nav>
+<main id="contenido">
+<section class="hero cat"><span class="kicker">{esc(X.get('kicker', 'Portafolio · Guatemala'))}</span><h1>{esc(c['h1'])}</h1><p class="lead">{esc(c['intro'])}</p>
+<div class="meta"><span>Sebastián Bregni</span><span>{len(images) or len(videos)} {'piezas' if videos and not images else 'fotos'} · {mins} min de lectura</span><span>Actualizado <time datetime="{upd}">{_date(upd)}</time></span></div>
+<div class="hero-cta"><a class="btn" href="/#{r['id']}" data-cta="room">Entrar a la galería 3D</a><a class="btn ghost" href="/#contact" data-cta="hero">{esc(X.get('hero_btn', 'Pedir cotización'))}</a>{guide_link}</div></section>
+<div class="gal">{''.join(parts)}</div>
+{f'<div class="guide-start" id="guia"><span class="kicker">La guía</span><h2>{X.get("guide_h", c["h1"])}</h2></div>' if long_html else ''}
+{long_html}
+{f'<section class="more"><h2>Sigue leyendo</h2><ul class="glinks">{related_html}</ul></section>' if related_html else ''}
+<section class="end rv"><span class="kicker">Light, built for brands.</span><h2>{end_t}</h2><p>{end_p}</p>
+<div class="row"><a class="btn" href="/#contact" data-cta="end">Pedir cotización</a><a class="btn ghost" href="/#{r['id']}">Ver la sala en 3D</a></div></section>
+<section class="more"><h2>Otras categorías</h2><ul class="cats">{others}</ul>{reads_html}</section>
 </main>
-<footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a></footer>
+<footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a> · <a href="/articulos/">Artículos</a></footer>
 </div>
+<a class="btn fab" href="/#contact" data-cta="fab">Cotizar</a>
+<script>{GJS}</script>
 </body>
 </html>
 """
@@ -317,12 +362,13 @@ def page(r):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seo_content import GUIDES
-from seo_content_servicios import SERVICIOS  # páginas nuevas de servicio en español (tandas 2+)
-from seo_content_en import EN  # páginas en inglés (/en/...)
-GUIDES = GUIDES + SERVICIOS + EN
-from seo_articles import ARTICLES  # artículos del blog (tanda 2 en adelante)
-GUIDES = GUIDES + [g for g in ARTICLES if g["path"] not in {x["path"] for x in GUIDES}]
-from seo_guides import render_guides, guide_cards
+from seo_guides import render_guides, guide_cards, render_long, words_of, _gcard, _date, PACKS, CAT_CSS
+from seo_guides import CSS as GCSS, JS as GJS
+from seo_categories import CATX
+VIDS = json.loads(subprocess.check_output(["node", "-e", """
+global.window={};require(process.argv[1]);console.log(JSON.stringify(window.VIDEOS))""",
+    os.path.join(REPO, "videos/manifest.js")]))
+VIDEO_DATE = "2026-11-16"  # films published on the site (first commit of videos/manifest.js)
 
 # sitemap with image entries
 entries = []
@@ -364,7 +410,10 @@ def index_page():
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url, "url": url, "name": IDX["title"], "description": IDX["desc"],
          "inLanguage": "es", "isPartOf": {"@id": BASE + "/#website"}, "primaryImageOfPage": BASE + first,
-         "mainEntity": {"@type": "ItemList", "itemListElement": items}},
+         "author": {"@type": "Person", "@id": BASE + "/#sebastian", "name": "Sebastián Bregni", "jobTitle": "Fotógrafo y filmmaker",
+                    "sameAs": ["https://www.instagram.com/sebasbregni_photography/"]},
+         "publisher": {"@id": BASE + "/#studio"}, "dateModified": TODAY,
+         "mainEntity": {"@type": "ItemList", "numberOfItems": len(items), "itemListElement": items}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "Sebas Bregni Photography", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": IDX["h1"], "item": url}]}]}
@@ -382,6 +431,8 @@ def index_page():
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(IDX['title'])}</title>
 <meta name="description" content="{esc(IDX['desc'])}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta property="og:site_name" content="Sebas Bregni Photography">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:url" content="{url}">
@@ -403,13 +454,17 @@ def index_page():
 <body>
 <div class="wrap">
 <header><a class="brand" href="/">Sebas Bregni</a>
-<nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/#contact">Cotizar</a></nav></header>
+<nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/precios/">Precios</a><a href="/#contact">Cotizar</a></nav></header>
 <main>
-<section class="hero"><h1>{esc(IDX['h1'])}</h1><p class="lead">{esc(IDX['intro'])}</p></section>
+<section class="hero"><p class="nav" style="color:var(--sage)">Guías · Precios · Servicios</p><h1 style="margin-top:14px">{esc(IDX['h1'])}</h1><p class="lead">{esc(IDX['intro'])}</p>
+<p class="lead" style="font-size:14px;letter-spacing:.08em;text-transform:uppercase">{len(GUIDES)} guías y servicios · {len(ROOMS)} categorías · Sebastián Bregni</p>
+<p style="display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:28px"><a class="cta" style="margin:0;font-size:24px" href="/precios/">Ver precios</a><a class="cta" style="margin:0;font-size:24px" href="/#contact">Pedir una cotización</a></p></section>
 <h2 class="sec">Guías, precios y servicios</h2>
 <ul class="cards">{gcards}</ul>
 <h2 class="sec">Por categoría</h2>
 <ul class="cards">{''.join(cards)}</ul>
+<section class="more"><h2>¿No encuentras lo que buscas?</h2><p style="color:var(--sage);max-width:60ch">Escríbeme qué necesitas fotografiar o grabar, cuántas fotos y para cuándo. Te respondo con una cotización clara. Las sesiones de producto en estudio van de Q900 a Q1,500 + IVA.</p>
+<p style="display:flex;flex-wrap:wrap;gap:12px 32px;margin-top:24px"><a class="cta" style="margin:0;font-size:24px" href="/#contact">Pedir una cotización</a><a class="cta" style="margin:0;font-size:24px" href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Escribir por Instagram</a></p></section>
 </main>
 <footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a></footer>
 </div>
