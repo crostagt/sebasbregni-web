@@ -54,6 +54,13 @@ h2{font-family:var(--serif);font-weight:400;font-size:36px;margin:72px 0 24px}
 .more ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
 .more a{text-decoration:none;color:var(--sage)}
 .more a:hover,.nav a:hover{color:var(--ivory)}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:48px 24px;margin-bottom:96px}
+.cards a{display:block;text-decoration:none}
+.cards img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#181818}
+.cards h2{font-size:30px;margin:18px 0 8px;line-height:1.05}
+.cards p{color:var(--sage);font-size:15px}
+.cards .go{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory);border-bottom:1px solid var(--ivory);padding-bottom:2px}
+.cards a:hover .go,.cards a:focus-visible .go{color:var(--sage);border-color:var(--sage)}
 footer{padding:32px 0 48px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
 @media (max-width:640px){.nav a:not(:last-child){display:none}}
 </style>
@@ -62,7 +69,7 @@ footer{padding:32px 0 48px;font-size:12px;letter-spacing:.12em;text-transform:up
 <body>
 <div class="wrap">
 <header><a class="brand" href="/">Sebas Bregni</a>
-<nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/#contact">Cotizar</a></nav></header>
+<nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/articulos/">Artículos</a><a href="/#contact">Cotizar</a></nav></header>
 <main>
 <section class="hero"><h1>Video comercial y reels</h1><p class="lead">Video comercial y reels para marcas en Guatemala: producto, moda, relojes y motos.</p>
 <a class="cta" href="/#moving-image">Entrar a la galería 3D</a></section>

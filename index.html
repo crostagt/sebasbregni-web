@@ -873,6 +873,8 @@ body.in-room .bar::before{opacity:0}
   .viewer{padding-top:var(--s7)}
 }
 @media (max-width:520px){.brand .wm{--F:13px}.bar nav{gap:14px}}
+/* Journal: in the top bar on wider screens; on phones it lives in the footer */
+@media (max-width:640px){.bar nav .nav-journal{display:none}}
 
 /* =====================================================================
    NOIR PREVIEW (html.noir, ?negro): the same gallery, in the black palette
@@ -936,6 +938,7 @@ html.noir .h-pin::before{background:linear-gradient(to bottom,transparent calc(1
   <nav class="navtype" aria-label="Main">
     <a href="#work" data-go="work">Work</a>
     <a href="#about" data-go="about">About</a>
+    <a class="nav-journal" href="/articulos/">Journal</a>
     <a href="#contact" data-go="contact">Contact</a>
   </nav>
 </header>
@@ -1016,7 +1019,7 @@ html.noir .h-pin::before{background:linear-gradient(to bottom,transparent calc(1
     <footer class="ft">
       <div class="ft-mark"><span class="wm" role="img" aria-label="Sebas Bregni Photography"><span class="wm-name" aria-hidden="true"><span>Sebas</span><i class="wm-cut"></i><span>Bregni</span></span><span class="wm-sub" aria-hidden="true">Photography</span></span></div>
       <nav class="ft-nav navtype" aria-label="Footer">
-        <a href="#work" data-go="work">Work</a><a href="#about" data-go="about">About</a><a href="#contact" data-go="contact">Contact</a>
+        <a href="#work" data-go="work">Work</a><a href="#about" data-go="about">About</a><a href="/articulos/">Journal</a><a href="#contact" data-go="contact">Contact</a>
       </nav>
       <div class="ft-links navtype"><a href="https://www.instagram.com/sebasbregni_photography/" target="_blank" rel="noopener">Instagram</a><a href="#identity" data-go="identity">Identity and design system</a></div>
       <p class="ft-base meta"><span>Guatemala</span><span id="year"></span></p>
@@ -2058,7 +2061,7 @@ if (location.hash.length > 1) route();
    ========================================================================== */
 (() => {
   const D = {
-    "Work": "Trabajo", "About": "Sobre mí", "Contact": "Contacto", "Skip to the gallery": "Ir a la galería",
+    "Work": "Trabajo", "About": "Sobre mí", "Contact": "Contacto", "Journal": "Artículos", "Skip to the gallery": "Ir a la galería",
     "Commercial / Fashion / Product / Film": "Comercial / Moda / Producto / Film", "Enter the gallery": "Entrar a la galería",
     "Fashion": "Moda", "Watches": "Relojería", "Product": "Producto", "Motion": "Motion",
     "Scroll": "Desliza", "Scroll down": "Desliza hacia abajo", "Scroll down to move along the wall": "Desliza hacia abajo para recorrer la pared",

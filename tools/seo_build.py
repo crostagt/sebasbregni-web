@@ -213,6 +213,13 @@ h2{font-family:var(--serif);font-weight:400;font-size:36px;margin:72px 0 24px}
 .more ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
 .more a{text-decoration:none;color:var(--sage)}
 .more a:hover,.nav a:hover{color:var(--ivory)}
+.cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:48px 24px;margin-bottom:96px}
+.cards a{display:block;text-decoration:none}
+.cards img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#181818}
+.cards h2{font-size:30px;margin:18px 0 8px;line-height:1.05}
+.cards p{color:var(--sage);font-size:15px}
+.cards .go{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory);border-bottom:1px solid var(--ivory);padding-bottom:2px}
+.cards a:hover .go,.cards a:focus-visible .go{color:var(--sage);border-color:var(--sage)}
 footer{padding:32px 0 48px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--stone)}
 @media (max-width:640px){.nav a:not(:last-child){display:none}}
 """
@@ -287,7 +294,7 @@ def page(r):
 <body>
 <div class="wrap">
 <header><a class="brand" href="/">Sebas Bregni</a>
-<nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/#contact">Cotizar</a></nav></header>
+<nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/articulos/">Artículos</a><a href="/#contact">Cotizar</a></nav></header>
 <main>
 <section class="hero"><h1>{esc(c['h1'])}</h1><p class="lead">{esc(c['intro'])}</p>
 <a class="cta" href="/#{r['id']}">Entrar a la galería 3D</a></section>
@@ -311,6 +318,90 @@ for r in ROOMS:
     url, images = page(r)
     home_imgs.append(img_url(r["cover"]["img"]) if r.get("cover", {}).get("img") in IMGS else None)
     entries.append((url, images, "0.8"))
+
+# index of every category page: /articulos/
+def card_img(r):
+    for p in r["projects"]:
+        for w in p["works"]:
+            if w.get("img") in IMGS:
+                i = w["img"]; m = IMGS[i]
+                return (f'<img src="{img_url(i, 800)}" srcset="{img_url(i,800)} 800w, {img_url(i)} 1600w" '
+                        f'sizes="(max-width:700px) 100vw, 33vw" width="800" height="1000" loading="lazy" decoding="async" '
+                        f'alt="{esc(alt_for(w))}">'), img_url(i), alt_for(w)
+            if w.get("film"):
+                v = w["video"]; a = FILM_ALT.get(v, "Video")
+                return (f'<img src="/videos/{v}-poster.jpg" width="800" height="1000" loading="lazy" decoding="async" '
+                        f'alt="{esc(a)}">'), f"/videos/{v}-poster.jpg", a
+    return "", None, ""
+IDX = dict(slug="articulos", h1="Artículos",
+   title="Artículos: fotografía y video por categoría en Guatemala | Sebas Bregni Photography",
+   desc="Todas las categorías de Sebas Bregni Photography en Guatemala: producto, joyería y relojes, comida, motos, moda, mascotas, naturaleza, bodas y video comercial.",
+   intro="Fotografía y video por categoría, en Guatemala. Cada página reúne las fotos de una sala de la galería.")
+def index_page():
+    url = f"{BASE}/{IDX['slug']}/"; cards, imgs, items = [], [], []
+    for n, r in enumerate(ROOMS, 1):
+        c = CAT[r["id"]]; tag, src, a = card_img(r)
+        if src: imgs.append((src, a))
+        cards.append(f'<li><a href="/{c["slug"]}/">{tag}<h2>{esc(c["h1"])}</h2><p>{esc(c["intro"])}</p>'
+                     f'<span class="go" aria-hidden="true">Ver la página</span></a></li>')
+        items.append({"@type": "ListItem", "position": n, "url": f"{BASE}/{c['slug']}/", "name": c["h1"]})
+    first = imgs[0][0] if imgs else "/videos/film-environment-poster.jpg"
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "CollectionPage", "@id": url, "url": url, "name": IDX["title"], "description": IDX["desc"],
+         "inLanguage": "es", "isPartOf": {"@id": BASE + "/#website"}, "primaryImageOfPage": BASE + first,
+         "mainEntity": {"@type": "ItemList", "itemListElement": items}},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Sebas Bregni Photography", "item": BASE + "/"},
+            {"@type": "ListItem", "position": 2, "name": IDX["h1"], "item": url}]}]}
+    doc = f"""<!DOCTYPE html>
+<html lang="es">
+<head>
+<!-- Google tag -->
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMLQPLCK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){{dataLayer.push(arguments);}}
+  gtag('js', new Date());
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(IDX['title'])}</title>
+<meta name="description" content="{esc(IDX['desc'])}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:url" content="{url}">
+<meta property="og:title" content="{esc(IDX['title'])}">
+<meta property="og:description" content="{esc(IDX['desc'])}">
+<meta property="og:image" content="{BASE + first}">
+<meta property="og:locale" content="es_GT">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050505">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<style>{CSS}</style>
+<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="/">Sebas Bregni</a>
+<nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/#contact">Cotizar</a></nav></header>
+<main>
+<section class="hero"><h1>{esc(IDX['h1'])}</h1><p class="lead">{esc(IDX['intro'])}</p></section>
+<ul class="cards">{''.join(cards)}</ul>
+</main>
+<footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a></footer>
+</div>
+</body>
+</html>
+"""
+    d = os.path.join(REPO, IDX["slug"]); os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, "index.html"), "w").write(doc)
+    return url, imgs
+entries.insert(0, (*index_page(), "0.9"))
 def urlxml(u, imgs, pr):
     im = "".join(f"\n    <image:image><image:loc>{BASE}{esc(i)}</image:loc></image:image>" for i, _ in imgs)
     return f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>{pr}</priority>{im}\n  </url>\n"
@@ -319,7 +410,7 @@ sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemap
 sm += urlxml(BASE + "/", [(i, "") for i in home_imgs if i], "1.0")
 sm += "".join(urlxml(*e) for e in entries) + "</urlset>\n"
 open(os.path.join(REPO, "sitemap.xml"), "w").write(sm)
-print("pages:", [CAT[r["id"]]["slug"] for r in ROOMS])
+print("pages:", ["articulos"] + [CAT[r["id"]]["slug"] for r in ROOMS])
 print("images in sitemap:", sum(len(e[1]) for e in entries))
 missing = [w["img"] for r in ROOMS for p in r["projects"] for w in p["works"] if w.get("img") and not alt_for(w)]
 print("missing alt:", missing)
