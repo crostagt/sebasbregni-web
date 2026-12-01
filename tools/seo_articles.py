@@ -987,7 +987,7 @@ dict(path="/articulos/lugares-para-sesion-de-fotos-en-guatemala/", kind="article
   dict(id="atitlan", h="El lago de Atitlán", toc="Atitlán", blocks=[
    ("p", "Tres volcanes sobre el lago y pueblos a la orilla, cada uno con su carácter. Funciona para hoteles, restaurantes, moda y producto con paisaje. La mejor luz es temprano en la mañana, cuando el lago suele estar quieto; por la tarde el viento y la bruma cambian todo."),
    ("img", "mg-1381", "Desayuno en una terraza frente al lago de Atitlán y el volcán."),
-   ("cta", "¿Quieres fotos para tu marca en el lago o en Antigua?", "Cuéntame qué producto o lugar quieres mostrar. Te propongo locación, horario y cotización.", "Planear mi sesión"),
+   ("cta", "¿Quieres fotos para tu marca en locación?", "Cuéntame qué producto o lugar quieres mostrar y dónde. Te propongo horario y cotización.", "Planear mi sesión"),
   ]),
   dict(id="ciudad", h="Ciudad de Guatemala", toc="La ciudad", blocks=[
    ("p", "Para un look urbano y contemporáneo: el Centro Histórico, con el Palacio Nacional y la Plaza de la Constitución; zonas con murales y arquitectura moderna; centros comerciales al aire libre con fachadas cuidadas. Es la opción práctica cuando la marca y el equipo están en la ciudad."),
