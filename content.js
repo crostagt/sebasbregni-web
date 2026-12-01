@@ -3,14 +3,13 @@
    This is the only file to edit when adding work. The site rebuilds itself.
 
    1. Put the original photographs and videos in one folder.
-   2. Run:  python3 tools/prepare_media.py <that-folder> --site site
+   2. Run:  python3 tools/prepare_media.py <that-folder>
    3. In a slot, set  img:"<file name in lowercase, spaces as dashes>"
       e.g. _MG_2066.jpg  ->  img:"mg-2066";  a film: video:"<name>", film:true
-   Gallery covers in black and white: python3 tools/make_bw.py <photo> --site site
+   Gallery covers in black and white: python3 tools/make_bw.py <photo>
 
    A work:    { img, video, film, title, alt }
-   A project: { title, client, year, works, polaroid }   client and year only when confirmed;
-              polaroid:true hangs its works as Polaroids (white frame, wide bottom)
+   A project: { title, client, year, works }   client and year only when confirmed;
    A room:    { id, no, title, line, discipline, text, dark, cover, coverColor, projects }
 
    Curated 11 Nov 2026: 71 photographs and 7 films, chosen from 140.
