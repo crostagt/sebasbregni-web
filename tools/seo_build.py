@@ -213,6 +213,7 @@ h2{font-family:var(--serif);font-weight:400;font-size:36px;margin:72px 0 24px}
 .more ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:12px 28px}
 .more a{text-decoration:none;color:var(--sage)}
 .more a:hover,.nav a:hover{color:var(--ivory)}
+.sec{font-size:clamp(28px,3vw,40px);margin:24px 0 32px;padding-top:32px;border-top:1px solid #262626}
 .cards{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:48px 24px;margin-bottom:96px}
 .cards a{display:block;text-decoration:none}
 .cards img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;background:#181818}
@@ -247,6 +248,9 @@ def page(r):
         parts.append('</div>')
     others = "".join(f'<li><a href="/{CAT[o["id"]]["slug"]}/">{esc(CAT[o["id"]]["h1"])}</a></li>'
                      for o in ROOMS if o["id"] != r["id"])
+    reads = [g for g in GUIDES if r["id"] in g.get("rooms", [])]
+    reads_html = ("<h2 style=\"margin-top:48px\">Para leer</h2><ul>" + "".join(
+        f'<li><a href="{g["path"]}">{esc(g["h1"])}</a></li>' for g in reads) + "</ul>") if reads else ""
     first = images[0][0] if images else "/videos/film-environment-poster.jpg"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url, "url": url, "name": c["title"], "description": c["desc"],
@@ -299,7 +303,7 @@ def page(r):
 <section class="hero"><h1>{esc(c['h1'])}</h1><p class="lead">{esc(c['intro'])}</p>
 <a class="cta" href="/#{r['id']}">Entrar a la galería 3D</a></section>
 {''.join(parts)}
-<section class="more"><h2>Otras categorías</h2><ul>{others}</ul>
+<section class="more"><h2>Otras categorías</h2><ul>{others}</ul>{reads_html}
 <p style="margin-top:32px"><a class="cta" href="/#contact">Pedir una cotización</a></p></section>
 </main>
 <footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a></footer>
@@ -310,6 +314,10 @@ def page(r):
     d = os.path.join(REPO, c["slug"]); os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w").write(doc)
     return url, images
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from seo_content import GUIDES
+from seo_guides import render_guides, guide_cards
 
 # sitemap with image entries
 entries = []
@@ -335,8 +343,8 @@ def card_img(r):
     return "", None, ""
 IDX = dict(slug="articulos", h1="Artículos",
    title="Artículos: fotografía y video por categoría en Guatemala | Sebas Bregni Photography",
-   desc="Todas las categorías de Sebas Bregni Photography en Guatemala: producto, joyería y relojes, comida, motos, moda, mascotas, naturaleza, bodas y video comercial.",
-   intro="Fotografía y video por categoría, en Guatemala. Cada página reúne las fotos de una sala de la galería.")
+   desc="Guías, precios y servicios de fotografía y video para marcas en Guatemala, más cada categoría del portafolio de Sebas Bregni Photography.",
+   intro="Precios reales, guías para marcas y servicios de fotografía y video en Guatemala. Abajo, cada categoría del portafolio.")
 def index_page():
     url = f"{BASE}/{IDX['slug']}/"; cards, imgs, items = [], [], []
     for n, r in enumerate(ROOMS, 1):
@@ -345,6 +353,8 @@ def index_page():
         cards.append(f'<li><a href="/{c["slug"]}/">{tag}<h2>{esc(c["h1"])}</h2><p>{esc(c["intro"])}</p>'
                      f'<span class="go" aria-hidden="true">Ver la página</span></a></li>')
         items.append({"@type": "ListItem", "position": n, "url": f"{BASE}/{c['slug']}/", "name": c["h1"]})
+    gcards, gitems = guide_cards(GUIDES, IMGS, ALT)
+    items = gitems + [dict(it, position=len(gitems) + it["position"]) for it in items]
     first = imgs[0][0] if imgs else "/videos/film-environment-poster.jpg"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url, "url": url, "name": IDX["title"], "description": IDX["desc"],
@@ -391,6 +401,9 @@ def index_page():
 <nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/#contact">Cotizar</a></nav></header>
 <main>
 <section class="hero"><h1>{esc(IDX['h1'])}</h1><p class="lead">{esc(IDX['intro'])}</p></section>
+<h2 class="sec">Guías, precios y servicios</h2>
+<ul class="cards">{gcards}</ul>
+<h2 class="sec">Por categoría</h2>
 <ul class="cards">{''.join(cards)}</ul>
 </main>
 <footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a></footer>
@@ -402,6 +415,7 @@ def index_page():
     open(os.path.join(d, "index.html"), "w").write(doc)
     return url, imgs
 entries.insert(0, (*index_page(), "0.9"))
+entries += render_guides(GUIDES, REPO, IMGS, ALT, TODAY)
 def urlxml(u, imgs, pr):
     im = "".join(f"\n    <image:image><image:loc>{BASE}{esc(i)}</image:loc></image:image>" for i, _ in imgs)
     return f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{TODAY}</lastmod>\n    <priority>{pr}</priority>{im}\n  </url>\n"
@@ -410,6 +424,7 @@ sm = ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemap
 sm += urlxml(BASE + "/", [(i, "") for i in home_imgs if i], "1.0")
 sm += "".join(urlxml(*e) for e in entries) + "</urlset>\n"
 open(os.path.join(REPO, "sitemap.xml"), "w").write(sm)
+print("guides:", [g["path"] for g in GUIDES])
 print("pages:", ["articulos"] + [CAT[r["id"]]["slug"] for r in ROOMS])
 print("images in sitemap:", sum(len(e[1]) for e in entries))
 missing = [w["img"] for r in ROOMS for p in r["projects"] for w in p["works"] if w.get("img") and not alt_for(w)]
