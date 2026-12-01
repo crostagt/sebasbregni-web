@@ -15,6 +15,9 @@ Block types inside a section's "blocks":
   ("prices",)                     studio packages from the master .md (Q900 / Q1,200 / Q1,500 + IVA)
   ("facts", [(big, small), ...])  row of short real facts
   ("links", [path, ...])          cards to other guides
+  ("video", film_id, caption)     one film from /videos (poster, controls, VideoObject schema)
+
+English pages: lang="en" in the guide (strings in STR). alt="/path/" links the other-language twin (hreflang).
 """
 import html, json, os, re
 
@@ -23,6 +26,40 @@ esc = lambda s: html.escape(s or "", quote=True)
 strip = lambda s: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", s or "")).strip()
 MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
           "septiembre", "octubre", "noviembre", "diciembre"]
+
+def _load_videos():
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "videos", "manifest.js")
+    try:
+        return json.loads(re.sub(r"^window\.VIDEOS\s*=\s*|;\s*$", "", open(p).read().strip()))
+    except Exception:
+        return {}
+VIDS = _load_videos()
+
+STR = {
+ "es": dict(html="es", locale="es_GT", skip="Saltar al contenido", nav=("Galería", "Acerca de", "Artículos", "Cotizar"), navlbl="Principal",
+            route="Ruta", home=("Inicio", "/"), arts=("Artículos", "/articulos/"), service="Servicio", article="Artículo", by="Sebastián Bregni",
+            mins="min de lectura", updated="Actualizado", start="Empezar a leer", quote="Pedir cotización", toc="Índice",
+            tocof_a="Índice del artículo", tocof_s="Índice del contenido", aside="Fotografía de producto en estudio desde Q900 + IVA.",
+            aside_btn="Cotizar", more="Sigue leyendo", cats="Portafolio por categoría", gallery="Ver la galería", fab="Cotizar",
+            footer="Guatemala", ctak="Cotiza tu sesión", ctalbl="Cotizar", ig="Escribir por Instagram", faq="Preguntas frecuentes",
+            photos="fotos", vat="IVA", per="por foto", withvat="con IVA", best="Mejor precio por foto", inc="Los tres incluyen:",
+            includes=None, pack="Sesión de producto en estudio", packn="{n} fotos de producto en estudio",
+            end=("Hablemos de tu próxima foto.", "Cuéntame qué producto tienes, cuántas fotos necesitas y para cuándo. Te respondo con una cotización clara."),
+            job="Fotógrafo y filmmaker", country="Guatemala"),
+ "en": dict(html="en", locale="en_US", skip="Skip to content", nav=("Work", "About", "Journal", "Get a quote"), navlbl="Main",
+            route="Breadcrumb", home=("Home", "/en/"), arts=("Journal", "/articulos/"), service="Service", article="Article", by="Sebastián Bregni",
+            mins="min read", updated="Updated", start="Start reading", quote="Get a quote", toc="Contents",
+            tocof_a="Article contents", tocof_s="Page contents", aside="Studio product photography from Q900 + VAT.",
+            aside_btn="Get a quote", more="Keep reading", cats="Portfolio by category", gallery="See the work", fab="Quote",
+            footer="Guatemala", ctak="Book a shoot", ctalbl="Get a quote", ig="Message on Instagram", faq="Frequently asked questions",
+            photos="photos", vat="VAT", per="per photo", withvat="with VAT", best="Best price per photo", inc="All three include:",
+            includes=["Product in the studio", "Product with a pet", "Colour retouching", "Basic pet handling", "Delivery via Google Drive"],
+            pack="Studio product session", packn="{n} studio product photos",
+            end=("Let's talk about your next photo.", "Tell me what you sell, how many photos you need and when. I'll reply with a clear quote."),
+            job="Photographer and filmmaker", country="Guatemala"),
+}
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+L = lambda G: STR[G.get("lang", "es")]
 
 # Real prices: SEBAS-BREGNI-PROYECTO.md, "Cotización plantilla". Change them only there and here.
 PACKS = [(5, 900), (10, 1200), (15, 1500)]
@@ -113,6 +150,8 @@ blockquote cite{display:block;margin-top:16px;font-style:normal;font-size:12px;l
 .ph{margin:40px 0}
 .ph img{display:block;width:100%;height:auto;background:var(--surf)}
 .ph.wide{margin-left:clamp(-120px,-6vw,0px);margin-right:clamp(-120px,-6vw,0px)}
+.vid video{display:block;width:100%;height:auto;background:#000}
+.vid.tall video{width:auto;max-width:100%;max-height:82vh;margin:0 auto}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pair img{aspect-ratio:4/5;object-fit:cover;height:100%}
 .cta{margin:48px 0;padding:clamp(26px,4vw,42px);background:var(--surf);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -230,8 +269,10 @@ def _fmt(q):
     return f"Q{q:,}"
 
 
-def _date(iso):
+def _date(iso, lang="es"):
     y, m, d = iso.split("-")
+    if lang == "en":
+        return f"{MONTHS_EN[int(m) - 1]} {int(d)}, {y}"
     return f"{int(d)} {MONTHS[int(m) - 1]} {y}"
 
 
@@ -243,10 +284,18 @@ def _block(b, IMGS, ALT, G, gidx):
         cite = f"<cite>{esc(b[2])}</cite>" if len(b) > 2 else ""
         return f'<blockquote class="rv"><p>{b[1]}</p>{cite}</blockquote>'
     if t == "cta":
-        btn = b[3] if len(b) > 3 else "Pedir cotización"
-        return (f'<aside class="cta rv" aria-label="Cotizar"><span class="kicker">Cotiza tu sesión</span><h3>{b[1]}</h3>'
+        S = L(G)
+        btn = b[3] if len(b) > 3 else S["quote"]
+        return (f'<aside class="cta rv" aria-label="{S["ctalbl"]}"><span class="kicker">{S["ctak"]}</span><h3>{b[1]}</h3>'
                 f'<p>{b[2]}</p><div class="row"><a class="btn" href="/#contact" data-cta="inline">{esc(btn)}</a>'
-                f'<a class="btn ghost" href="https://www.instagram.com/sebasbregni_photography/" rel="noopener" data-cta="ig">Escribir por Instagram</a></div></aside>')
+                f'<a class="btn ghost" href="https://www.instagram.com/sebasbregni_photography/" rel="noopener" data-cta="ig">{S["ig"]}</a></div></aside>')
+    if t == "video":
+        v = VIDS[b[1]]
+        cap = f"<figcaption>{b[2]}</figcaption>" if len(b) > 2 and b[2] else ""
+        tall = " tall" if v["h"] > v["w"] else ""
+        return (f'<figure class="ph vid{tall} rv"><video controls playsinline preload="none" poster="/videos/{b[1]}-poster.jpg" '
+                f'width="{v["w"]}" height="{v["h"]}" aria-label="{esc(strip(b[2]) if len(b) > 2 else b[1])}">'
+                f'<source src="/videos/{b[1]}-{v["sizes"][-1]}.mp4" type="video/mp4"></video>{cap}</figure>')
     if t == "img":
         cap = f"<figcaption>{b[2]}</figcaption>" if len(b) > 2 and b[2] else ""
         return f'<figure class="ph wide rv">{_imgtag(IMGS, ALT, b[1], "(max-width:1000px) 100vw, 900px")}{cap}</figure>'
@@ -261,15 +310,17 @@ def _block(b, IMGS, ALT, G, gidx):
     if t == "facts":
         return '<div class="facts rv">' + "".join(f"<div><b>{a}</b><span>{c}</span></div>" for a, c in b[1]) + "</div>"
     if t == "prices":
+        S = L(G)
+        inc_list = S["includes"] or INCLUDES
         cards = []
         for n, q in PACKS:
             hl = n == 15
             cards.append(f'<div class="pk{" hl" if hl else ""}">'
-                         f'{"<span class=tag>Mejor precio por foto</span>" if hl else ""}'
-                         f'<span class="q">{n} fotos</span><span class="v">{_fmt(q)} <small>+ IVA</small></span>'
-                         f'<span class="u">{_fmt(q // n)} por foto · {_fmt(round(q * 1.12))} con IVA</span></div>')
-        return (f'<div class="prices rv">{"".join(cards)}</div><p class="inc">Los tres incluyen: '
-                + ", ".join(x[0].lower() + x[1:] if k else x for k, x in enumerate(INCLUDES)) + ".</p>")
+                         f'{"<span class=tag>" + S["best"] + "</span>" if hl else ""}'
+                         f'<span class="q">{n} {S["photos"]}</span><span class="v">{_fmt(q)} <small>+ {S["vat"]}</small></span>'
+                         f'<span class="u">{_fmt(q // n)} {S["per"]} · {_fmt(round(q * 1.12))} {S["withvat"]}</span></div>')
+        return (f'<div class="prices rv">{"".join(cards)}</div><p class="inc">{S["inc"]} '
+                + ", ".join(x[0].lower() + x[1:] if k else x for k, x in enumerate(inc_list)) + ".</p>")
     if t == "links":
         return '<ul class="glinks">' + "".join(_gcard(gidx[p], IMGS, ALT, "350px") for p in b[1] if p in gidx) + "</ul>"
     raise ValueError(t)
@@ -289,9 +340,11 @@ def _words(G):
 
 def render_one(G, IMGS, ALT, gidx, ROOT, today):
     url = BASE + G["path"]
+    S = L(G)
+    en = S["html"] == "en"
     secs = list(G["sections"])
     if G.get("faq"):
-        secs.append({"id": "preguntas", "h": "Preguntas frecuentes", "faq": True, "blocks": []})
+        secs.append({"id": "faq" if en else "preguntas", "h": S["faq"], "faq": True, "blocks": []})
     toc = "".join(f'<li><a href="#{s["id"]}"><span class="n">{k:02d}</span><span class="t">{esc(s.get("toc", strip(s["h"])))}</span></a></li>'
                   for k, s in enumerate(secs, 1))
     body = []
@@ -304,11 +357,12 @@ def render_one(G, IMGS, ALT, gidx, ROOT, today):
     mins = max(3, round(_words(G) / 210))
     is_art = G["kind"] == "article"
     parent = G.get("parent")  # (name, path) for nested service pages
-    crumbs = [("Inicio", "/")] + ([parent] if parent else []) + ([("Artículos", "/articulos/")] if is_art else []) + [(G["h1"], G["path"])]
+    crumbs = [S["home"]] + ([parent] if parent else []) + ([S["arts"]] if is_art else []) + [(G["h1"], G["path"])]
+    crumbs = [c for k, c in enumerate(crumbs) if c[1] not in [x[1] for x in crumbs[:k]]]
     crumbs_html = '<span>/</span>'.join(f'<a href="{p}">{esc(n)}</a>' if i < len(crumbs) - 1 else f'<a href="{p}" aria-current="page">{esc(n)}</a>'
                                          for i, (n, p) in enumerate(crumbs))
     hero_img = BASE + _img(IMGS, G["hero"])
-    author = {"@type": "Person", "@id": BASE + "/#sebastian", "name": "Sebastián Bregni", "jobTitle": "Fotógrafo y filmmaker",
+    author = {"@type": "Person", "@id": BASE + "/#sebastian", "name": "Sebastián Bregni", "jobTitle": S["job"],
               "url": BASE + "/", "sameAs": ["https://www.instagram.com/sebasbregni_photography/"]}
     graph = []
     imgs_used = [G["hero"]] + [b[1] for s in G["sections"] for b in s["blocks"] if b[0] in ("img", "pair")] + \
@@ -320,7 +374,7 @@ def render_one(G, IMGS, ALT, gidx, ROOT, today):
                  "creditText": "Sebas Bregni Photography", "copyrightNotice": "© Sebas Bregni Photography"} for u, a in images]
     if is_art:
         graph.append({"@type": "Article", "@id": url + "#article", "headline": G["h1"], "description": G["desc"],
-                      "inLanguage": "es", "mainEntityOfPage": url, "datePublished": G["date"], "dateModified": G.get("updated", G["date"]),
+                      "inLanguage": S["html"], "mainEntityOfPage": url, "datePublished": G["date"], "dateModified": G.get("updated", G["date"]),
                       "author": author, "publisher": {"@id": BASE + "/#studio"}, "image": image_ld, "wordCount": _words(G),
                       "about": G.get("about", []), "isPartOf": {"@id": BASE + "/#website"}})
     else:
@@ -330,16 +384,24 @@ def render_one(G, IMGS, ALT, gidx, ROOT, today):
         if G.get("offers"):
             svc["offers"] = {"@type": "AggregateOffer", "priceCurrency": "GTQ", "lowPrice": PACKS[0][1], "highPrice": PACKS[-1][1],
                              "offerCount": len(PACKS)}
-            svc["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": "Sesión de producto en estudio", "itemListElement": [
-                {"@type": "Offer", "name": f"{n} fotos de producto en estudio", "price": q, "priceCurrency": "GTQ",
+            svc["hasOfferCatalog"] = {"@type": "OfferCatalog", "name": S["pack"], "itemListElement": [
+                {"@type": "Offer", "name": S["packn"].format(n=n), "price": q, "priceCurrency": "GTQ",
                  "priceSpecification": {"@type": "UnitPriceSpecification", "price": q, "priceCurrency": "GTQ", "valueAddedTaxIncluded": False},
-                 "itemOffered": {"@type": "Service", "name": f"Sesión de producto en estudio, {n} fotos", "description": ", ".join(INCLUDES)}}
+                 "itemOffered": {"@type": "Service", "name": S["packn"].format(n=n), "description": ", ".join(S["includes"] or INCLUDES)}}
                 for n, q in PACKS]}
         graph.append(svc)
-        graph.append({"@type": "WebPage", "@id": url, "url": url, "name": G["title"], "description": G["desc"], "inLanguage": "es",
+        graph.append({"@type": "WebPage", "@id": url, "url": url, "name": G["title"], "description": G["desc"], "inLanguage": S["html"],
                       "isPartOf": {"@id": BASE + "/#website"}, "mainEntity": {"@id": url + "#service"},
                       "primaryImageOfPage": {"@type": "ImageObject", "contentUrl": hero_img}, "dateModified": G.get("updated", G["date"]),
                       "hasPart": image_ld})
+    for s_ in G["sections"]:
+        for b in s_["blocks"]:
+            if b[0] == "video" and b[1] in VIDS:
+                v = VIDS[b[1]]
+                graph.append({"@type": "VideoObject", "@id": url + "#" + b[1], "name": strip(b[2]) if len(b) > 2 else b[1],
+                              "description": strip(b[2]) if len(b) > 2 else G["desc"], "thumbnailUrl": BASE + f"/videos/{b[1]}-poster.jpg",
+                              "contentUrl": BASE + f"/videos/{b[1]}-{v['sizes'][-1]}.mp4", "uploadDate": G["date"],
+                              "duration": f"PT{int(v['duration'])}S", "inLanguage": S["html"], "creator": {"@id": BASE + "/#sebastian"}})
     if G.get("faq"):
         graph.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": [
             {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": strip(a)}} for q, a in G["faq"]]})
@@ -349,10 +411,15 @@ def render_one(G, IMGS, ALT, gidx, ROOT, today):
     ld = {"@context": "https://schema.org", "@graph": graph}
     related = "".join(_gcard(gidx[p], IMGS, ALT, "300px") for p in G.get("related", []) if p in gidx)
     cats = "".join(f'<li><a href="{p}">{esc(n)}</a></li>' for n, p in G.get("cats", []))
-    end_t, end_p = G.get("end", ("Hablemos de tu próxima foto.", "Cuéntame qué producto tienes, cuántas fotos necesitas y para cuándo. Te respondo con una cotización clara."))
-    meta_kind = "Artículo" if is_art else "Servicio"
+    end_t, end_p = G.get("end", S["end"])
+    meta_kind = S["article"] if is_art else S["service"]
+    alts = ""
+    if G.get("alt"):
+        es_p, en_p = (G["alt"], G["path"]) if en else (G["path"], G["alt"])
+        alts = (f'<link rel="alternate" hreflang="es" href="{BASE}{es_p}">\n<link rel="alternate" hreflang="en" href="{BASE}{en_p}">\n'
+                f'<link rel="alternate" hreflang="x-default" href="{BASE}{es_p}">\n')
     doc = f"""<!DOCTYPE html>
-<html lang="es" class="no-js">
+<html lang="{S['html']}" class="no-js">
 <head>
 <!-- Google tag -->
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WMLQPLCK"></script>
@@ -367,13 +434,13 @@ def render_one(G, IMGS, ALT, gidx, ROOT, today):
 <meta name="description" content="{esc(G['desc'])}">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="{url}">
-<meta property="og:type" content="{'article' if is_art else 'website'}">
+{alts}<meta property="og:type" content="{'article' if is_art else 'website'}">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{esc(G['title'])}">
 <meta property="og:description" content="{esc(G['desc'])}">
 <meta property="og:image" content="{hero_img}">
 <meta property="og:image:alt" content="{esc(ALT.get(G['hero'], ''))}">
-<meta property="og:locale" content="es_GT">
+<meta property="og:locale" content="{S['locale']}">
 <meta property="og:site_name" content="Sebas Bregni Photography">
 {f'<meta property="article:published_time" content="{G["date"]}"><meta property="article:modified_time" content="{G.get("updated", G["date"])}">' if is_art else ''}
 <meta name="twitter:card" content="summary_large_image">
@@ -389,32 +456,32 @@ def render_one(G, IMGS, ALT, gidx, ROOT, today):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>
 <body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
+<a class="skip" href="#contenido">{S['skip']}</a>
 <div class="wrap">
-<header class="top"><a class="brand" href="/">Sebas Bregni</a>
-<nav class="nav" aria-label="Principal"><a href="/#work">Galería</a><a href="/#about">Acerca de</a><a href="/articulos/">Artículos</a><a href="/#contact">Cotizar</a></nav></header>
-<nav class="crumbs" aria-label="Ruta">{crumbs_html}</nav>
+<header class="top"><a class="brand" href="{S['home'][1]}">Sebas Bregni</a>
+<nav class="nav" aria-label="{S['navlbl']}"><a href="/#work">{S['nav'][0]}</a><a href="/#about">{S['nav'][1]}</a><a href="{'/en/' if en else '/articulos/'}">{'Services' if en else S['nav'][2]}</a><a href="/#contact">{S['nav'][3]}</a></nav></header>
+<nav class="crumbs" aria-label="{S['route']}">{crumbs_html}</nav>
 <main id="contenido">
 <div class="head"><div class="hero"><span class="kicker">{esc(G['kicker'])}</span><h1>{esc(G['h1'])}</h1><p class="lead">{G['lead']}</p>
-<div class="meta"><span>{meta_kind} · Sebastián Bregni</span><span>{mins} min de lectura</span><span>Actualizado <time datetime="{G.get('updated', G['date'])}">{_date(G.get('updated', G['date']))}</time></span></div>
-<div class="hero-cta"><a class="btn" href="/#contact" data-cta="hero">{esc(G.get('hero_btn', 'Pedir cotización'))}</a><a class="btn ghost" href="#{secs[0]['id']}">Empezar a leer</a></div></div>
+<div class="meta"><span>{meta_kind} · {S['by']}</span><span>{mins} {S['mins']}</span><span>{S['updated']} <time datetime="{G.get('updated', G['date'])}">{_date(G.get('updated', G['date']), S['html'])}</time></span></div>
+<div class="hero-cta"><a class="btn" href="/#contact" data-cta="hero">{esc(G.get('hero_btn', S['quote']))}</a><a class="btn ghost" href="#{secs[0]['id']}">{S['start']}</a></div></div>
 <figure class="cover">{_imgtag(IMGS, ALT, G['hero'], "(max-width:1000px) 100vw, 45vw", lazy=False, prio=True)}<figcaption>{esc(ALT.get(G['hero'], ''))}</figcaption></figure></div>
 <div class="layout">
-<aside class="toc" aria-label="Índice del {'artículo' if is_art else 'contenido'}">
-<button class="toc-bar" type="button" aria-expanded="false" aria-controls="toc-list" data-first="{esc(strip(secs[0]['h']))}"><span class="lbl">Índice</span><span class="cur">{esc(strip(secs[0]['h']))}</span><span class="pct" aria-hidden="true">0%</span><span class="chev" aria-hidden="true"></span><span class="toc-line" aria-hidden="true"></span></button>
+<aside class="toc" aria-label="{S['tocof_a'] if is_art else S['tocof_s']}">
+<button class="toc-bar" type="button" aria-expanded="false" aria-controls="toc-list" data-first="{esc(strip(secs[0]['h']))}"><span class="lbl">{S['toc']}</span><span class="cur">{esc(strip(secs[0]['h']))}</span><span class="pct" aria-hidden="true">0%</span><span class="chev" aria-hidden="true"></span><span class="toc-line" aria-hidden="true"></span></button>
 <ol class="toc-list" id="toc-list">{toc}</ol>
-<div class="toc-aside-cta">{esc(G.get('aside', 'Fotografía de producto en estudio desde Q900 + IVA.'))}<br><a href="/#contact" data-cta="aside">Cotizar</a></div>
+<div class="toc-aside-cta">{esc(G.get('aside', S['aside']))}<br><a href="/#contact" data-cta="aside">{S['aside_btn']}</a></div>
 </aside>
 <article>{''.join(body)}</article>
 </div>
-{f'<section class="more"><h2>Sigue leyendo</h2><ul class="glinks">{related}</ul></section>' if related else ''}
+{f'<section class="more"><h2>{S['more']}</h2><ul class="glinks">{related}</ul></section>' if related else ''}
 <section class="end rv"><span class="kicker">Light, built for brands.</span><h2>{end_t}</h2><p>{end_p}</p>
-<div class="row"><a class="btn" href="/#contact" data-cta="end">Pedir cotización</a><a class="btn ghost" href="/#work">Ver la galería</a></div></section>
-{f'<section class="more"><h2>Portafolio por categoría</h2><ul class="glinks" style="display:flex;flex-wrap:wrap;gap:12px 28px">{cats}</ul></section>' if cats else ''}
+<div class="row"><a class="btn" href="/#contact" data-cta="end">{S['quote']}</a><a class="btn ghost" href="/#work">{S['gallery']}</a></div></section>
+{f'<section class="more"><h2>{S['cats']}</h2><ul class="glinks" style="display:flex;flex-wrap:wrap;gap:12px 28px">{cats}</ul></section>' if cats else ''}
 </main>
-<footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a> · <a href="/articulos/">Artículos</a></footer>
+<footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a> · {'<a href="/en/">English</a> · ' if not en and '/en/' in gidx else ''}<a href="/articulos/">{'Artículos (ES)' if en else 'Artículos'}</a></footer>
 </div>
-<a class="btn fab" href="/#contact" data-cta="fab">Cotizar</a>
+<a class="btn fab" href="/#contact" data-cta="fab">{S['fab']}</a>
 <script>{JS}</script>
 </body>
 </html>
@@ -428,11 +495,16 @@ def render_one(G, IMGS, ALT, gidx, ROOT, today):
 def render_guides(GUIDES, ROOT, IMGS, ALT, today):
     gidx = {g["path"]: g for g in GUIDES}
     for g in GUIDES:
+        if g.get("alt") in gidx and not gidx[g["alt"]].get("alt"):
+            gidx[g["alt"]]["alt"] = g["path"]
+    for g in GUIDES:
         for i in [g["hero"]] + [x for s in g["sections"] for b in s["blocks"] if b[0] in ("img", "pair") for x in b[1:3] if x in IMGS]:
             assert i in IMGS, (g["path"], i)
             assert ALT.get(i), ("missing alt", i)
         for s in g["sections"]:
             for b in s["blocks"]:
+                if b[0] == "video":
+                    assert b[1] in VIDS, ("unknown film", g["path"], b[1])
                 if b[0] == "links":
                     for p in b[1]:
                         assert p in gidx, ("unknown link", p)
@@ -446,7 +518,7 @@ def render_guides(GUIDES, ROOT, IMGS, ALT, today):
 def guide_cards(GUIDES, IMGS, ALT):
     """Cards and ItemList entries for /articulos/."""
     cards, items = [], []
-    for k, g in enumerate(GUIDES, 1):
+    for k, g in enumerate([g for g in GUIDES if g.get("lang", "es") == "es"], 1):
         i = g.get("card") or g["hero"]
         cards.append(f'<li><a href="{g["path"]}">{_imgtag(IMGS, ALT, i, "(max-width:700px) 100vw, 33vw")}'
                      f'<h2>{esc(g["h1"])}</h2><p>{esc(strip(g["lead"]))}</p><span class="go" aria-hidden="true">'
