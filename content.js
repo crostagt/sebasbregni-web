@@ -19,7 +19,7 @@
    ========================================================================== */
 
 window.SITE = {
-  whatsapp: "",            // international format, digits only. Empty = hidden.
+  // WhatsApp e Instagram (botones flotantes y formulario): se configuran en dm.js
   email: "",
   instagram: "sebasbregni_photography",
   hero: { img: "", alt: "" },

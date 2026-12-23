@@ -347,6 +347,7 @@ def page(r):
 </div>
 <a class="btn fab" href="/#contact" data-cta="fab">Cotizar</a>
 <script>{GJS}</script>
+<script src="/dm.js?v=20261223a" defer></script>
 </body>
 </html>
 """
@@ -467,6 +468,7 @@ def index_page():
 </main>
 <footer>Sebas Bregni Photography · Guatemala · <a href="https://www.instagram.com/sebasbregni_photography/" rel="noopener">Instagram</a></footer>
 </div>
+<script src="/dm.js?v=20261223a" defer></script>
 </body>
 </html>
 """

@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-<script src="content.js?v=20261116g"></script>
+<script src="content.js?v=20261223a"></script>
 <script src="images/manifest.js?v=20261116g"></script>
 <script src="videos/manifest.js?v=20261116g"></script>
 <script>
@@ -911,6 +911,29 @@ html.noir .h-end .back{border-bottom-color:#fff}
 html.noir .h-end .meta,html.noir .h-pin em,html.noir .h-intro em{color:#A3A3A3}
 html.noir body.in-room .lang{color:#A3A3A3}
 html.noir body.in-room .lang button[aria-pressed="true"]{color:#fff}
+/* contact form: short, one clear action; on phones the whole form fits on one screen */
+form .send{justify-content:center;min-height:50px;padding:0 28px;background:#fff;color:#050505;border:1px solid #fff;transition:background var(--fast),color var(--fast)}
+form .send::after{content:none}
+.sends{display:grid;gap:12px;justify-items:start}.sends[data-n="2"]{grid-template-columns:1fr 1fr;justify-items:stretch}.sends[data-n="2"] .send{justify-self:stretch}
+form .send.alt{background:transparent;color:#fff;border-color:#A3A3A3}form .send.alt:hover{background:#fff;color:#050505}
+form .send:hover{background:transparent;color:#fff}
+form .send:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.field textarea{min-height:72px}
+@media (max-width:900px){.contact{padding-top:76px;row-gap:18px;align-content:start;min-height:100vh;min-height:100svh}
+  .contact .who > p,.contact .who .links{display:none}
+  .contact .who{gap:0}
+  .contact .who .c-h{font-size:clamp(28px,8.6vw,48px);line-height:1}
+  form{gap:16px}form .field{gap:2px}form .pair{grid-template-columns:1fr 1fr;gap:16px}
+  .field input,.field select,.field textarea{font-size:16px;padding:8px 0}
+  .field textarea{min-height:64px}
+  .sends .send{justify-self:stretch}form .send{min-height:48px;padding:0 12px}}
+/* floating Instagram button (dm.js) keeps the corner; the sound control sits beside it */
+:root{--dm-x:var(--gutter)}
+.sound{right:calc(var(--gutter) + var(--dm-w,52px) + 12px);bottom:22px}
+.c-hud{right:calc(var(--gutter) + var(--dm-w,52px) + 188px)}
+@media (max-width:700px){.sound{bottom:calc(20px + env(safe-area-inset-bottom,0px));width:40px;height:40px;padding:0;justify-content:center;border-radius:20px}.sound .lbl{display:none}
+  .c-hud{right:calc(var(--gutter) + var(--dm-w,52px) + 66px)}
+  body:has(#form :is(input,textarea,select):focus) :is(.dms,.sound){visibility:hidden}} /* the keyboard would push them over the fields */
 html.noir .h-pin::before{background:linear-gradient(to bottom,transparent calc(100% - 7px),#181818 calc(100% - 7px),#181818 calc(100% - 3px),transparent calc(100% - 3px)),linear-gradient(to bottom,#0a0a0a,#070707);box-shadow:0 1px 0 #181818}
 </style>
 <script>
@@ -995,24 +1018,15 @@ html.noir .h-pin::before{background:linear-gradient(to bottom,transparent calc(1
     </div>
     <form id="form" novalidate>
       <div class="field"><label class="navtype" for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
-      <div class="field"><label class="navtype" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-      <div class="field"><label class="navtype" for="f-type">Project</label>
-        <select id="f-type" name="type">
-          <option>Commercial photography</option><option>Fashion / editorial</option><option>Product / jewelry</option><option>Food</option><option>Pets</option><option>Film</option><option>Other</option>
-        </select></div>
       <div class="pair">
-        <div class="field"><label class="navtype" for="f-photos">Final photos needed</label><input id="f-photos" name="photos" type="number" inputmode="numeric" min="1" max="999" placeholder="e.g. 20" required></div>
-        <div class="field"><label class="navtype" for="f-items">Products or looks</label><input id="f-items" name="items" type="number" inputmode="numeric" min="0" max="999" placeholder="e.g. 8"></div>
+        <div class="field"><label class="navtype" for="f-type">Project</label>
+          <select id="f-type" name="type">
+            <option>Product / jewelry</option><option>Commercial photography</option><option>Food</option><option>Fashion / editorial</option><option>Pets</option><option>Film</option><option>Other</option>
+          </select></div>
+        <div class="field"><label class="navtype" for="f-photos">Photos (optional)</label><input id="f-photos" name="photos" type="number" inputmode="numeric" min="1" max="999" placeholder="e.g. 20"></div>
       </div>
-      <div class="pair">
-        <div class="field"><label class="navtype" for="f-video">Video</label>
-          <select id="f-video" name="video"><option>No video</option><option>Short reel (15–30 s)</option><option>Commercial (30–60 s)</option><option>Several videos</option><option>Not sure yet</option></select></div>
-        <div class="field"><label class="navtype" for="f-place">Where</label>
-          <select id="f-place" name="place"><option>In the studio</option><option>On location</option><option>Not sure yet</option></select></div>
-      </div>
-      <div class="field"><label class="navtype" for="f-date">Date or deadline</label><input id="f-date" name="date" placeholder="e.g. first week of December"></div>
-      <div class="field"><label class="navtype" for="f-msg">About the project</label><textarea id="f-msg" name="msg" placeholder="Brand, what the photos are for, references…" required></textarea></div>
-      <button class="send navtype" type="submit">Prepare message</button>
+      <div class="field"><label class="navtype" for="f-msg">What do you need?</label><textarea id="f-msg" name="msg" rows="2" placeholder="Brand, what it is for and when you need it" required></textarea></div>
+      <div class="sends" id="sends"><button class="send navtype" type="submit" value="ig">Send on Instagram</button></div>
       <div class="out" id="out" role="status" aria-live="polite">
         <pre id="outText"></pre>
         <div class="row navtype" id="outRow"></div>
@@ -1044,6 +1058,7 @@ html.noir .h-pin::before{background:linear-gradient(to bottom,transparent calc(1
 <div class="curtain" id="curtain"></div>
 <div class="tip" id="tip" aria-hidden="true"><span></span></div>
 
+<script src="dm.js?v=20261223a"></script>
 <script>
 /* ==========================================================================
    ENGINE — content lives in content.js. No content below this line.
@@ -1955,32 +1970,46 @@ if (finePointer) {
 
 /* a link straight to a room or section: route once everything above exists */
 if (location.hash.length > 1) route();
+/* arriving from another page (Cotizar → /#contact): fonts and photos can still move the layout, so
+   settle on the exact spot, unless the visitor has already started to move */
+if (["work", "about", "contact"].includes(location.hash.slice(1))) {
+  const id = location.hash.slice(1), EV = ["wheel", "touchstart", "pointerdown", "keydown"]; let moved = false;
+  const stop = () => { moved = true; }; EV.forEach(t => addEventListener(t, stop, { once: true, passive: true, capture: true }));
+  const settle = () => { if (moved || location.hash !== "#" + id) return; const y = document.getElementById(id).getBoundingClientRect().top; if (Math.abs(y) > 2) scrollTo({ top: y + scrollY, behavior: "instant" }); };
+  addEventListener("load", () => [900, 1600, 2600].forEach(ms => setTimeout(settle, ms)));
+}
 
 /* ---- contact ---- */
 (function () {
   const links = $("#links");
-  if (SITE.whatsapp) { const a = el("a"); a.href = "https://wa.me/" + SITE.whatsapp; a.target = "_blank"; a.rel = "noopener"; a.textContent = "WhatsApp +" + SITE.whatsapp; links.append(a); }
+  if (DM.wa) { const a = el("a"); a.href = "https://wa.me/" + DM.wa; a.target = "_blank"; a.rel = "noopener"; a.textContent = "WhatsApp"; links.append(a);
+    // con WhatsApp: dos botones, WhatsApp primero (ahí el mensaje siempre llega escrito)
+    const box = $("#sends"), ig = $("button", box), wa = el("button", "send navtype", "WhatsApp"); box.dataset.n = 2;
+    wa.type = "submit"; wa.value = "wa"; wa.setAttribute("aria-label", "Send on WhatsApp"); ig.setAttribute("aria-label", "Send on Instagram"); ig.textContent = "Instagram"; ig.classList.add("alt"); box.prepend(wa); }
   if (SITE.email) { const a = el("a"); a.href = "mailto:" + SITE.email; a.textContent = SITE.email; links.append(a); }
   $("#form").addEventListener("submit", e => {
     e.preventDefault();
     const f = e.target, out = $("#out"), row = $("#outRow"), note = $("#outNote");
-    const miss = ["name", "email", "photos", "msg"].find(k => !f[k].value.trim() || (k === "email" && !/^\S+@\S+\.\S+$/.test(f[k].value)) || (k === "photos" && !(+f[k].value > 0)));
+    const miss = ["name", "msg"].find(k => !f[k].value.trim());
     row.innerHTML = ""; out.classList.add("on");
-    const say = { email: "Enter a valid email address.", photos: "Tell me how many final photos you need.", msg: "Tell me a little about the project.", name: "Fill in your name." };
+    const say = { msg: "Tell me a little about the project.", name: "Fill in your name." };
     if (miss) { $("#outText").textContent = say[miss]; note.textContent = ""; f[miss].focus(); return; }
     const Tt = window.T || (x => x);
-    const line = (k, v) => v ? Tt(k) + ": " + v + "\n" : "";
+    const line = (k, v) => v ? Tt(k) + ": " + Tt(v) + "\n" : "";
     const text = Tt("Hello Sebastián,") + "\n\n" + f.msg.value.trim() + "\n\n"
-      + line("Project", f.type.value) + line("Final photos", f.photos.value) + line("Products or looks", f.items.value.trim())
-      + line("Video", f.video.value) + line("Where", f.place.value) + line("Date or deadline", f.date.value.trim())
-      + "\n" + f.name.value.trim() + "\n" + f.email.value.trim();
+      + line("Project", f.type.options[f.type.selectedIndex].text) + line("Final photos", f.photos.value)
+      + "\n" + f.name.value.trim();
     $("#outText").textContent = text;
     const copy = el("button", "", "Copy message"); copy.type = "button";
-    copy.addEventListener("click", () => navigator.clipboard.writeText(text).then(() => { copy.textContent = "Copied"; }, () => { copy.textContent = "Select the text to copy"; }));
-    row.append(copy);
-    if (SITE.whatsapp) { const a = el("a", "", "Open WhatsApp with this message"); a.href = "https://wa.me/" + SITE.whatsapp + "?text=" + encodeURIComponent(text); a.target = "_blank"; a.rel = "noopener"; row.append(a); }
+    copy.addEventListener("click", () => DM.copy(text).then(ok => { copy.textContent = ok ? "Copied" : "Select the text to copy"; }));
+    const ig = el("a", "", "Open Instagram again"); ig.href = DM.link(text); ig.target = "_blank"; ig.rel = "noopener";
+    const viaWa = DM.wa && (!e.submitter || e.submitter.value !== "ig");
+    if (viaWa) { ig.textContent = "Open WhatsApp again"; ig.href = DM.waLink(text); }
+    row.append(copy, ig);
     if (SITE.email) { const a = el("a", "", "Open in email"); a.href = "mailto:" + SITE.email + "?subject=" + encodeURIComponent("Project enquiry") + "&body=" + encodeURIComponent(text); row.append(a); }
-    note.textContent = SITE.whatsapp || SITE.email ? "Nothing is sent until you send it from WhatsApp or your mail app." : "Your message is ready. Direct delivery is not connected yet: copy it and send it by Instagram.";
+    note.textContent = "";
+    if (viaWa) { ig.click(); return; }
+    DM.open(text).then(ok => { note.textContent = ok ? "Message copied. If the chat opens empty, paste it and send." : "If the chat opens empty, copy this message and paste it."; });
   });
 })();
 
@@ -2097,18 +2126,16 @@ if (location.hash.length > 1) route();
     "Practice": "Práctica", "Photography, film": "Fotografía, film", "Based in": "Desde",
     // contact
     "Available for selected projects.": "Disponible para proyectos seleccionados.", "Commercial Photography / Fashion / Film": "Fotografía comercial / Moda / Film",
-    "Name": "Nombre", "Email": "Correo", "Project": "Proyecto", "Commercial photography": "Fotografía comercial", "Fashion / editorial": "Moda / editorial",
-    "Product / jewelry": "Producto / joyería", "Other": "Otro", "Final photos needed": "Fotos finales", "Products or looks": "Productos o looks",
-    "Video": "Video", "No video": "Sin video", "Short reel (15–30 s)": "Reel corto (15–30 s)", "Commercial (30–60 s)": "Comercial (30–60 s)", "Several videos": "Varios videos",
-    "Not sure yet": "Aún no sé", "Where": "Dónde", "In the studio": "En el estudio", "On location": "En locación", "Date or deadline": "Fecha o fecha límite",
-    "About the project": "Sobre el proyecto", "Prepare message": "Preparar mensaje", "Copy message": "Copiar mensaje", "Copied": "Copiado",
-    "Select the text to copy": "Selecciona el texto para copiarlo", "Open WhatsApp with this message": "Abrir WhatsApp con este mensaje", "Open in email": "Abrir en el correo",
-    "Nothing is sent until you send it from WhatsApp or your mail app.": "No se envía nada hasta que lo mandes desde WhatsApp o tu correo.",
-    "Your message is ready. Direct delivery is not connected yet: copy it and send it by Instagram.": "Tu mensaje está listo. El envío directo aún no está conectado: cópialo y mándalo por Instagram.",
-    "Enter a valid email address.": "Escribe un correo válido.", "Tell me how many final photos you need.": "Dime cuántas fotos finales necesitas.",
+    "Name": "Nombre", "Project": "Proyecto", "Commercial photography": "Fotografía comercial", "Fashion / editorial": "Moda / editorial",
+    "Product / jewelry": "Producto / joyería", "Other": "Otro", 
+    "Video": "Video",
+    "Send on Instagram": "Enviar por Instagram", "Photos (optional)": "Fotos (opcional)", "What do you need?": "¿Qué necesitas?", "Open Instagram again": "Abrir Instagram otra vez", "Copy message": "Copiar mensaje", "Copied": "Copiado",
+    "Select the text to copy": "Selecciona el texto para copiarlo", "Open WhatsApp again": "Abrir WhatsApp otra vez", "Send on WhatsApp": "Enviar por WhatsApp", "Open in email": "Abrir en el correo",
+    "Message copied. If the chat opens empty, paste it and send.": "Mensaje copiado. Si el chat abre vacío, pégalo y envíalo.",
+    "If the chat opens empty, copy this message and paste it.": "Si el chat abre vacío, copia este mensaje y pégalo.",
     "Tell me a little about the project.": "Cuéntame un poco del proyecto.", "Fill in your name.": "Escribe tu nombre.",
-    "e.g. 20": "ej. 20", "e.g. 8": "ej. 8", "e.g. first week of December": "ej. primera semana de diciembre",
-    "Brand, what the photos are for, references…": "Marca, para qué son las fotos, referencias…",
+    "e.g. 20": "ej. 20",
+    "Brand, what it is for and when you need it": "Marca, para qué es y para cuándo",
     "Identity and design system": "Identidad y sistema de diseño", "Identity": "Identidad",
     // labels for screen readers
     "Main": "Principal", "Turn music off": "Apagar la música", "Turn music on": "Encender la música", "Next print": "Siguiente cuadro", "Previous print": "Cuadro anterior",
